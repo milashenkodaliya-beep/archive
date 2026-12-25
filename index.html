@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o3N2aoLA+eIL8TEOwPI0+h7ZGGGrkFUPOr2ciB564bc='; style-src 'sha256-1Jm/Do40CnEfW4E0WCK0X2uQoIzyPhjdoCLI8AxWjdY='; img-src blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iYbmT27n4CdQCBCRqP7D3BU/3YuMSm7WBN2fN+CvDcA='; style-src 'sha256-1Jm/Do40CnEfW4E0WCK0X2uQoIzyPhjdoCLI8AxWjdY='; img-src blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
@@ -643,7 +643,7 @@ function page() {
   drawTree(); filters(); cards();
   let w = innerWidth, timer;
   addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { if (innerWidth !== w) { w = innerWidth; fitBtn.textContent = 'Показать целиком'; drawTree(); } }, 150); });
-  addEventListener('beforeprint', () => { treeH = tree.s; tree.s = Math.min(1, 1000 / tree.W, 620 / tree.H); tree.apply(); canvas.style.transform = 'none'; canvas.style.zoom = tree.s; });
+  addEventListener('beforeprint', () => { treeH = tree.s; tree.s = Math.min(1, 1000 / tree.W, 520 / tree.H); tree.apply(); canvas.style.transform = 'none'; canvas.style.zoom = tree.s; });
   addEventListener('afterprint', () => { tree.s = treeH; canvas.style.zoom = ''; tree.apply(); });
 }
 async function logout() {

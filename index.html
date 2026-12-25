@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o3N2aoLA+eIL8TEOwPI0+h7ZGGGrkFUPOr2ciB564bc='; style-src 'sha256-1Jm/Do40CnEfW4E0WCK0X2uQoIzyPhjdoCLI8AxWjdY='; img-src blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<title>Семейный архив</title>
+<link rel="icon" href="data:,">
+<style>:root{color-scheme:light dark;
+--bg:#f3f5f2;--card:#fff;--ink:#17211f;--soft:#4c5956;--line:#c3ccc8;--edge:#7f8d88;
+--field:#17403b;--on-field:#f2f7f4;--field-2:#2d5f58;--link:#125a50;--hot:#a63a1e;--tint:#fbe9e2;
+--doc:#1b5c4e;--family:#285286;--likely:#7f4b00;--unknown:#55605c;
+--serif:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+--gut:max(16px,4vw)}
+@media(prefers-color-scheme:dark){:root{
+--bg:#0f1816;--card:#192523;--ink:#e8eeeb;--soft:#aebbb6;--line:#34433f;--edge:#71827c;
+--field:#12302c;--on-field:#eef5f2;--field-2:#2c5a53;--link:#8fd6c4;--hot:#f0916f;--tint:#3a231c;
+--doc:#8dd3bf;--family:#a2c6f2;--likely:#efbf74;--unknown:#b2beb9}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
+html.locked{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+svg.i{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.gate{position:relative;min-height:100vh;min-height:100dvh;display:grid;align-items:center;padding:24px var(--gut);background:var(--field);overflow:hidden}
+.gate-art{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--field-2);stroke-width:2}
+.art-boxes{fill:var(--field)}
+.login{position:relative;width:min(100%,400px);margin:auto;padding:32px 28px;background:var(--card);border-radius:4px;display:grid;gap:12px}
+.login h1{font-size:34px;margin-bottom:12px}
+.login>label:not(.check){font-weight:600}
+input[type=password],input[type=search]{width:100%;min-height:50px;padding:8px 14px;font-size:18px;background:var(--bg);border:1.5px solid var(--edge);border-radius:4px;-webkit-appearance:none;appearance:none}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--doc)}
+.primary{min-height:50px;border:0;border-radius:4px;background:var(--field);color:var(--on-field);font-weight:600;font-size:18px}
+.primary:hover{background:var(--field-2)}.primary[disabled]{opacity:.75;cursor:progress}
+@media(prefers-color-scheme:dark){.primary{background:#2c6a60}.primary:hover{background:#357a6f}}
+.msg{color:var(--hot);min-height:1.55em}
+
+.top{background:var(--field);color:var(--on-field);padding:14px var(--gut);display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
+.top h1{font-size:28px;margin-right:auto}
+.top a,.top button{color:inherit;min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0 2px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.top :focus-visible{outline-color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;padding:12px var(--gut)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 20px;margin-right:auto;font-size:15px}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.st.doc{color:var(--doc)}.st.family{color:var(--family)}.st.likely{color:var(--likely)}.st.unknown{color:var(--unknown)}
+.tools{display:flex;gap:8px;align-items:center}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border:1.5px solid var(--edge);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:inherit}
+.btn:hover{border-color:var(--ink)}
+.btn.sq{padding:0;font-size:22px}
+.lit{padding:0 var(--gut) 12px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.plain{background:none;border:0;padding:0;min-height:44px;color:var(--link);text-decoration:underline;text-underline-offset:3px;text-align:left}
+
+.stage{display:flex;overflow:hidden;height:max(420px,calc(100vh - 170px));border-block:1px solid var(--line);background:var(--bg);cursor:grab;user-select:none;-webkit-user-select:none;scroll-padding:30px;scroll-behavior:auto;touch-action:pan-x pan-y;position:relative}
+.stage.flow{height:auto;overflow-x:auto;overflow-y:hidden}
+.stage.drag,.stage.drag *{cursor:grabbing!important}
+.sizer{margin:auto;flex:none;position:relative}
+.canvas{position:absolute;left:0;top:0;transform-origin:0 0}
+.canvas>svg{position:absolute;left:0;top:0;fill:none;stroke:var(--edge);stroke-width:2;overflow:visible}
+.canvas path.dash{stroke-dasharray:7 6}
+.canvas path.on{stroke:var(--hot);stroke-width:3.5}
+.gen{position:absolute;top:16px;color:var(--soft);font-size:15px;font-weight:600}
+.node{position:absolute;display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px 7px 7px;background:var(--card);border:1.5px solid var(--edge);border-radius:4px;overflow:hidden;line-height:1.25}
+.node:hover{border-color:var(--ink)}
+.node.unknown{border-style:dashed}
+.node:focus-visible{outline-offset:1px}
+.canvas.filtered .node:not(.on){background:transparent;border-color:var(--line)}
+.canvas.filtered .node:not(.on) .pic{opacity:.45}
+.canvas.filtered .node:not(.on) .nm{color:var(--soft);font-weight:500}
+.node.on{border-color:var(--hot);border-width:2.5px;background:var(--tint)}
+.node.flash{outline:4px solid var(--hot);outline-offset:3px}
+.txt{display:block;flex:1}
+.nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:650;font-size:16px;line-height:1.2}
+.sub{display:block;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .st{font-size:14px}
+.pic{flex:none;position:relative;display:grid;place-items:center;width:64px;height:86px;background:var(--line);color:var(--soft);border-radius:2px;overflow:hidden;font:600 20px var(--serif)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+
+.people{padding:clamp(32px,5vw,60px) var(--gut) 80px;max-width:1500px;margin:auto}
+.people h2{font-size:clamp(28px,4vw,38px);margin-bottom:18px}
+.lines{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.lines button,.clans button{background:var(--card);border:1.5px solid var(--edge);border-radius:4px;text-align:left;padding:10px 14px;min-height:48px}
+.lines button{display:grid;align-content:center}
+.lines b{font-weight:650;line-height:1.25}.lines span{font-size:15px;color:var(--soft)}
+.lines button:hover,.clans button:hover{border-color:var(--ink)}
+[aria-pressed=true]{background:var(--field)!important;color:var(--on-field)!important;border-color:var(--field)!important}
+[aria-pressed=true] span{color:inherit!important}
+.clans{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.find{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:18px}
+.find label{font-weight:600}.find input{flex:0 1 360px;background:var(--card)}
+.find input::-webkit-search-cancel-button{width:20px;height:20px}
+.count{color:var(--soft)}
+.clan{margin-top:34px}.clan h3{font-size:25px;margin-bottom:12px;display:flex;gap:10px;align-items:baseline}
+.clan h3 span{font:400 16px var(--sans);color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.grid li{display:grid}
+.card{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px}
+.card:hover{border-color:var(--ink)}
+.card .pic{width:78px;height:102px;font-size:26px}
+.card .nm{font:600 20px/1.2 var(--serif);display:block;overflow-wrap:break-word}
+.card .txt>*{display:block}.card .role{font-size:16px;margin-top:3px}.card .yrs{font-size:16px;color:var(--soft)}
+.card .short{font-size:16px;line-height:1.4;margin-top:6px}
+.card .tags{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px;font-size:15px}
+.kin{color:var(--soft)}
+.none{margin-top:32px;font-size:19px}
+
+dialog{color:var(--ink);border:0;padding:0;margin:0;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(5,15,13,.55)}
+.panel{position:fixed;inset:0 0 0 auto;width:min(100%,720px);height:100%;background:var(--card);overflow-y:auto;overscroll-behavior:contain}
+.phead{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;gap:8px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.phead .btn:first-child{margin-right:auto}
+.pbody{padding:24px clamp(18px,5vw,40px) 60px}
+.who{display:flex;gap:22px;align-items:flex-start}
+.who .pic{width:132px;height:172px;font-size:42px;border:0;padding:0}
+.who h2{font-size:clamp(26px,5vw,34px);outline:0;overflow-wrap:break-word}
+.who p{margin-top:6px}.soft{color:var(--soft)}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin-top:20px}
+.facts dt{color:var(--soft)}
+.pbody section{margin-top:34px}.pbody h3{font-size:23px;margin-bottom:10px}
+.pbody section>p+p{margin-top:12px}
+.rel{display:grid;grid-template-columns:max-content 1fr;gap:2px 18px}
+.rel dt{color:var(--soft);padding-top:9px}
+.rel button{min-height:44px;overflow-wrap:break-word}
+.known li{padding:12px 0;border-top:1px solid var(--line)}
+.known .src{display:flex;flex-wrap:wrap;gap:0 14px;font-size:15px;margin-top:3px;color:var(--soft)}
+.dots li{position:relative;padding:5px 0 5px 22px}
+.dots li::before{content:"";position:absolute;left:2px;top:1.05em;width:9px;height:2px;background:var(--edge)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:18px 14px}
+.shot{display:block;width:100%;height:210px;border:1px solid var(--line);background:var(--bg);padding:0;border-radius:2px;position:relative;overflow:hidden;color:var(--soft);font-size:15px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.shots figcaption{font-size:15px;line-height:1.4;margin-top:6px}
+.guess{display:block;color:var(--likely);font-weight:650}
+.links a{display:inline-block;padding:9px 0;overflow-wrap:anywhere}
+
+.viewer{position:fixed;inset:0;width:100%;height:100%;background:#0c1211;color:#eef3f1}
+.viewer[open]{display:flex;flex-direction:column}
+.vbar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;align-items:center}
+.viewer .btn{background:#1d2826;border-color:#74837e;color:#eef3f1}.viewer .btn[disabled]{opacity:.4;cursor:default}
+.vbar .gap{margin-left:auto}
+.viewer .stage{flex:1;height:auto;min-height:0;overflow:auto;background:none;border:0}
+.viewer .stage img{display:block;width:100%;height:100%}
+.viewer :focus-visible{outline-color:#fff}
+.viewer .guess{color:#efbf74;display:inline}
+.viewer .cap{padding:12px 18px max(14px,env(safe-area-inset-bottom));max-height:26vh;overflow:auto}
+.wait{margin:auto;padding:20px;text-align:center}
+
+@media(max-width:1000px){.lines{grid-template-columns:repeat(2,minmax(0,1fr))}.lines button:first-child{grid-column:1/-1}}
+@media(max-width:699px){
+.top h1{font-size:25px;flex-basis:100%}
+.legend{display:grid;grid-template-columns:max-content max-content;gap:4px 22px}
+.tools{width:100%}.tools .btn:not(.sq){flex:1}
+.panel{width:100%}.who{gap:16px}.who .pic{width:104px;height:136px}
+.facts,.rel{grid-template-columns:1fr;gap:0}.facts dd{margin-bottom:8px}
+.find input{flex-basis:100%}
+.vbar .full{display:none}}
+@media(prefers-reduced-motion:no-preference){.panel[open]{animation:in .18s ease-out}@keyframes in{from{transform:translateX(24px);opacity:0}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+@page{size:A4 landscape;margin:12mm}
+:root{--bg:#fff;--card:#fff;--ink:#000;--soft:#333;--line:#bbb;--edge:#666;--field:#fff;--on-field:#000;--doc:#1b5c4e;--family:#285286;--likely:#7f4b00;--unknown:#444;--link:#000;--hot:#a63a1e;--tint:#fff}
+html.locked{overflow:visible}
+.tools,.top a,.top button,.lines,.clans,.find,.phead,.plain.act,.viewer{display:none!important}
+.top,.bar,.lit,.people{padding-left:0;padding-right:0}
+.stage,.stage.flow{height:auto;overflow:visible;border:0;display:block}.sizer{margin:0;break-inside:avoid}
+.people{break-before:page}.card,.known li,.shots figure{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}
+html.locked #app{display:none}
+.panel{position:static;width:auto;height:auto;overflow:visible}dialog::backdrop{display:none}
+.rel button{min-height:0;color:#000;text-decoration:none}.rel dt{padding:0}
+.links a::after{content:" (" attr(href) ")";font-size:12px}}
+</style>
+</head>
+<body>
+<main id="gate" class="gate">
+  <svg class="gate-art" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <g class="art-lines"><path d="M150 350H230M230 170V530M230 170H310M230 530H310M430 170H500M500 80V260M500 80H570M500 260H570M430 530H500M500 440V620M500 440H570M500 620H570M690 80H750M750 35V125M750 35H900M750 125H900M690 260H750M750 215V305M750 215H900M750 305H900M690 440H750M750 395V485M750 395H900M750 485H900M690 620H750M750 575V665M750 575H900M750 665H900"/></g>
+    <g class="art-boxes"><path d="M30 310h120v80H30zM310 130h120v80H310zM310 490h120v80H310zM570 45h120v70H570zM570 225h120v70H570zM570 405h120v70H570zM570 585h120v70H570z"/></g>
+  </svg>
+  <form id="login" class="login" autocomplete="on" novalidate>
+    <h1>Семейный архив</h1>
+    <label for="pw">Пароль</label>
+    <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="msg">
+    <label class="check"><input id="keep" type="checkbox"><span>Запомнить на этом устройстве</span></label>
+    <button id="enter" class="primary" type="submit">Открыть</button>
+    <p id="msg" class="msg" role="alert"></p>
+    <noscript><p class="msg">Для просмотра включите JavaScript в браузере.</p></noscript>
+  </form>
+</main>
+<div id="app" hidden></div>
+<dialog id="panel" class="panel" aria-labelledby="p-name"></dialog>
+<dialog id="viewer" class="viewer" aria-label="Просмотр снимка"></dialog>
+<script>'use strict';
+{
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const enc = new TextEncoder();
+const gate = $('gate'), app = $('app'), panel = $('panel'), viewer = $('viewer');
+const root = document.documentElement;
+
+/* ---------- мелкие помощники: только DOM и текст, без разметки из данных ---------- */
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in props || {}) {
+    const v = props[k];
+    if (v == null || v === false) continue;
+    if (k === 'cls') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  add(e, kids);
+  return e;
+}
+function add(e, kids) {
+  for (const k of kids.flat(9)) if (k != null && k !== false && k !== '') e.append(k);
+  return e;
+}
+function svg(tag, attrs) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+const ICON = {
+  doc: 'M4 1.5h5.5L13 5v9.5H4zM9.5 1.5V5H13M6.5 8.5h4M6.5 11.5h4',
+  family: 'M2 2.5h12v8.5H8L4.5 14v-3H2z',
+  likely: 'M2 6.5c2-2.6 4-2.6 6 0s4 2.6 6 0M2 11c2-2.6 4-2.6 6 0s4 2.6 6 0',
+  unknown: 'M5 5.5a3 3 0 1 1 4.3 2.7C8.3 8.8 8 9.3 8 10.3M8 13.4v.1'
+};
+const STATUS = { doc: 'Документ', family: 'Со слов семьи', likely: 'Вероятно', unknown: 'Пока не известно' };
+function status(s) {
+  const i = svg('svg', { viewBox: '0 0 16 16', class: 'i', 'aria-hidden': 'true' });
+  i.append(svg('path', { d: ICON[s] }));
+  return h('span', { cls: 'st ' + s }, i, STATUS[s]);
+}
+function webLink(u) {
+  try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : null; } catch { return null; }
+}
+const norm = s => s.toLowerCase().replace(/ё/g, 'е').normalize('NFC');
+function plural(n, a, b, c) {
+  const d = n % 10, t = n % 100;
+  return n + ' ' + (d === 1 && t !== 11 ? a : d > 1 && d < 5 && (t < 12 || t > 14) ? b : c);
+}
+const countPeople = n => plural(n, 'человек', 'человека', 'человек');
+
+/* ---------- запомненный ключ: неизвлекаемый CryptoKey в IndexedDB ---------- */
+function store(mode, fn) {
+  return new Promise((ok, no) => {
+    const r = indexedDB.open('archive', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('k');
+    r.onerror = () => no(r.error);
+    r.onsuccess = () => {
+      const db = r.result, t = db.transaction('k', mode), q = fn(t.objectStore('k'));
+      t.oncomplete = () => { db.close(); ok(q.result); };
+      t.onerror = t.onabort = () => { db.close(); no(t.error); };
+    };
+  });
+}
+const savedKey = () => store('readonly', s => s.get('key')).catch(() => null);
+const saveKey = k => store('readwrite', s => s.put(k, 'key')).catch(() => {});
+const dropKey = () => store('readwrite', s => s.delete('key')).catch(() => {});
+
+/* ---------- шифр ---------- */
+let key, A, byId, vault;
+function loadVault() {
+  return vault ||= fetch('archive.bin', { cache: 'no-cache' }).then(r => {
+    if (!r.ok) throw new Error('net');
+    return r.arrayBuffer();
+  }).then(buf => {
+    const v = new DataView(buf);
+    if (v.getUint32(0) !== 0x46415631) throw new Error('net');
+    return { iter: v.getUint32(4), salt: buf.slice(8, 24), box: buf.slice(24) };
+  }).catch(e => { vault = null; throw e; });
+}
+const open = (k, box, name) => crypto.subtle.decrypt(
+  { name: 'AES-GCM', iv: box.slice(0, 12), additionalData: enc.encode(name) }, k, box.slice(12));
+async function derive(pw, v) {
+  const base = await crypto.subtle.importKey('raw', enc.encode(pw.trim().normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: v.salt, iterations: v.iter },
+    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+}
+async function unlock(k, v) {
+  let plain;
+  try { plain = await open(k, v.box, 'archive'); } catch { return false; }
+  A = JSON.parse(new TextDecoder().decode(plain));
+  key = k;
+  byId = new Map(A.people.map(p => [p.id, p]));
+  return true;
+}
+
+/* ---------- картинки ---------- */
+const whole = new Map(), pics = new Map();
+let ranges = true;
+function wholeFile(f) {
+  if (!whole.has(f)) whole.set(f, fetch(`media-${f}.bin?v=${A.build}`).then(r => {
+    if (!r.ok) throw new Error('net');
+    return r.arrayBuffer();
+  }).catch(e => { whole.delete(f); throw e; }));
+  return whole.get(f);
+}
+async function piece(m) {
+  if (!m.p && ranges && !whole.has(m.f)) {
+    const r = await fetch(`media-${m.f}.bin?v=${A.build}`, { headers: { Range: `bytes=${m.o}-${m.o + m.l - 1}` } });
+    if (r.status === 206) {
+      const b = await r.arrayBuffer();
+      if (b.byteLength === m.l) return b;
+    } else r.body?.cancel();
+    ranges = false;
+  }
+  return (await wholeFile(m.f)).slice(m.o, m.o + m.l);
+}
+function picture(name) {
+  name = A.media[name].n || name;               // одинаковые снимки лежат один раз
+  if (!pics.has(name)) pics.set(name, (async () => {
+    const m = A.media[name];
+    return URL.createObjectURL(new Blob([await open(key, await piece(m), 'media:' + name)], { type: m.t }));
+  })().catch(e => { pics.delete(name); throw e; }));
+  return pics.get(name);
+}
+function img(name, alt) {
+  const m = A.media[name], e = h('img', { alt, width: m.w, height: m.h, draggable: 'false', hidden: true });
+  const ready = picture(name).then(u => { e.src = u; e.hidden = false; });
+  return { e, ready };
+}
+function portrait(p, tag, props) {
+  const box = h(tag || 'span', { cls: 'pic', ...props }, h('span', { 'aria-hidden': 'true' }, initials(p)));
+  if (p.portrait) { const i = img(p.portrait, ''); i.ready.catch(() => {}); box.append(i.e); }
+  return box;
+}
+
+/* ---------- сведения о людях ---------- */
+/* годы коротко, но без потери смысла: «после», «до», «ок.», «?», пропуск без вести */
+function year(s) {
+  if (!s) return null;
+  const main = s.replace(/\([^)]*\)/g, ' '), t = /\d{4}/.test(main) ? main : s, y = t.match(/\d{4}/g);
+  if (!y) return null;
+  const edge = t.match(/(?:^|[\s(,])(после|до|не ранее|не позднее)\s+(?:[\d.]+\.)?(\d{4})/i);
+  if (edge) return edge[1].toLowerCase() + ' ' + edge[2];
+  const about = /около|ок\.|примерно|предположительно|[~≈]/i.test(t) ? 'ок. ' : '';
+  const range = t.match(/(\d{4})\s*[-–—]\s*(\d{4})/);
+  if (range) return about + range[1] + '–' + range[2];
+  if (y.length > 1) return about + y.join(', ');
+  const or = s.match(/\(или [^)]*?(\d{4})\)/);
+  if (or && or[1] !== y[0]) return y[0] + ' или ' + or[1];
+  return about ? about + y[0] : y[0] + (/вероятно|возможно|\?/i.test(s) ? '?' : '');
+}
+function years(p) {
+  const b = year(p.born);
+  let d = year(p.died);
+  const lost = d && /пропал/i.test(p.died);
+  if (lost) d = (p.sex === 'f' ? 'пропала ' : 'пропал ') + (/^\d/.test(d) ? 'в ' : '') + d;
+  return b && d ? b + ' – ' + d : b ? 'род. ' + b : d ? (lost ? d : 'ум. ' + d) : '';
+}
+function initials(p) {
+  if (p.id === A.root) return '';
+  if (p.status === 'unknown') return '?';
+  const w = p.name.replace(/\([^)]*\)/g, ' ').split(',')[0].split(/\s+/).filter(x => /^\p{Lu}/u.test(x));
+  if (w.length < 2) return w[0]?.[0] || '?';
+  return /(ович|евич|ич|овна|евна|ична)$/.test(w[1]) ? w[0][0] + w[1][0] : w[1][0] + w[0][0];
+}
+const people = ids => ids.map(i => byId.get(i)).filter(Boolean);
+function siblings(p) {
+  const out = [];
+  for (const q of A.people) {
+    if (q === p) continue;
+    const f = p.father && q.father === p.father, m = p.mother && q.mother === p.mother;
+    if (!f && !m) continue;
+    const half = p.father && p.mother && q.father && q.mother && !(f && m);
+    out.push([q, half ? (f ? ' (по отцу)' : ' (по матери)') : '']);
+  }
+  return out;
+}
+
+/* ---------- масштаб и перетаскивание (древо и просмотр снимка) ---------- */
+function zoomer(stage, content, min, max, wheelZoom) {
+  const sizer = h('div', { cls: 'sizer' }, content);
+  stage.append(sizer);
+  const z = { s: 1, W: 1, H: 1, min, max };
+  const flow = () => stage.classList.contains('flow');
+  z.apply = () => {
+    sizer.style.width = z.W * z.s + 'px'; sizer.style.height = z.H * z.s + 'px';
+    content.style.width = z.W + 'px'; content.style.height = z.H + 'px';
+    content.style.transform = `scale(${z.s})`;
+  };
+  const pan = (dx, dy) => { stage.scrollLeft += dx; if (flow()) scrollBy({ top: dy, behavior: 'instant' }); else stage.scrollTop += dy; };
+  z.to = (s, cx, cy) => {
+    const r = stage.getBoundingClientRect();
+    cx ??= r.left + r.width / 2; cy ??= flow() ? innerHeight / 2 : r.top + r.height / 2;
+    const a = content.getBoundingClientRect(), px = (cx - a.left) / z.s, py = (cy - a.top) / z.s;
+    z.s = Math.min(z.max, Math.max(z.min, s)); z.apply();
+    const b = content.getBoundingClientRect();
+    pan(b.left + px * z.s - cx, b.top + py * z.s - cy);
+  };
+  z.fitScale = () => Math.min(stage.clientWidth / z.W, (flow() ? innerHeight * .8 : stage.clientHeight) / z.H);
+  z.fit = () => { z.min = Math.min(min, 1, z.fitScale()); z.s = Math.min(1, z.fitScale()); z.apply(); stage.scrollTo(0, 0); };
+  z.look = (x, y) => { stage.scrollLeft = x * z.s - stage.clientWidth / 2; if (!flow()) stage.scrollTop = y * z.s - stage.clientHeight / 2; };
+
+  stage.addEventListener('wheel', e => {
+    if (e.ctrlKey || e.metaKey || wheelZoom) {
+      e.preventDefault();
+      const d = Math.max(-25, Math.min(25, e.deltaY * (e.deltaMode ? 12 : 1)));
+      z.to(z.s * Math.exp(-d * .01), e.clientX, e.clientY);
+    } else if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); stage.scrollLeft += e.deltaX; }
+  }, { passive: false });
+  let g0;                                       // щипок на трекпаде в Safari
+  stage.addEventListener('gesturestart', e => { e.preventDefault(); g0 = z.s; });
+  stage.addEventListener('gesturechange', e => { e.preventDefault(); if (!navigator.maxTouchPoints) z.to(g0 * e.scale, e.clientX, e.clientY); });
+
+  let d = null, moved = false;
+  stage.addEventListener('pointerdown', e => {
+    moved = false;
+    if (e.pointerType === 'mouse' && e.button === 0) d = { x: e.clientX, y: e.clientY };
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!d) return;
+    if (!moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return;
+    if (!moved) { moved = true; stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); }
+    pan(d.x - e.clientX, d.y - e.clientY);
+    d = { x: e.clientX, y: e.clientY };
+  });
+  const end = () => { d = null; stage.classList.remove('drag'); };
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  stage.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
+  let p = null;
+  const two = e => {
+    const [a, b] = e.touches;
+    return { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 };
+  };
+  stage.addEventListener('touchstart', e => { if (e.touches.length === 2) { e.preventDefault(); p = { ...two(e), s: z.s }; } }, { passive: false });
+  stage.addEventListener('touchmove', e => {
+    if (!p || e.touches.length !== 2) return;
+    e.preventDefault();
+    const t = two(e);
+    pan(p.x - t.x, p.y - t.y);
+    z.to(p.s * t.d / p.d, t.x, t.y);
+    p.x = t.x; p.y = t.y;
+  }, { passive: false });
+  stage.addEventListener('touchend', e => { if (e.touches.length < 2) p = null; });
+  return z;
+}
+
+/* ---------- древо ---------- */
+const NW = 276, NH = 108, GX = 50, GY = 16, PAD = 28;
+const GEN = ['', 'Родители', 'Дедушки и бабушки', 'Прадеды', 'Прапрадеды', '3 раза «пра»', '4 раза «пра»', '5 раз «пра»', '6 раз «пра»'];
+let stage, canvas, tree, nodes, edges, narrow, treeH;
+
+function pedigree(id, gen, seen) {
+  const p = byId.get(id);
+  if (!p || !p.direct || seen.has(id)) return null;
+  const s = new Set(seen).add(id);
+  return { p, gen, up: [p.father, p.mother].filter(Boolean).map(i => pedigree(i, gen + 1, s)).filter(Boolean) };
+}
+/* широкая раскладка: ветви сдвигаются вплотную, насколько позволяет каждый столбец */
+function wide(n) {
+  const kids = n.up.map(wide);
+  if (!kids.length) { n.y = 0; return [[0, 0]]; }
+  let c = kids[0];
+  for (let i = 1; i < kids.length; i++) {
+    let d = 0;
+    kids[i].forEach(([lo], j) => { if (c[j]) d = Math.max(d, c[j][1] - lo + NH + GY); });
+    d += c.length > 1 && kids[i].length > 1 ? 8 : 0;
+    shift(n.up[i], d);
+    kids[i].forEach(([lo, hi], j) => { c[j] = c[j] ? [Math.min(c[j][0], lo + d), hi + d] : [lo + d, hi + d]; });
+  }
+  n.y = (n.up[0].y + n.up[n.up.length - 1].y) / 2;
+  return [[n.y, n.y], ...c];
+}
+function shift(n, d) { n.y += d; n.up.forEach(u => shift(u, d)); }
+function flat(n, out = []) { out.push(n); n.up.forEach(u => flat(u, out)); return out; }
+
+function drawTree(keep) {
+  const t = pedigree(A.root, 0, new Set()), all = flat(t);
+  narrow = innerWidth < 700;
+  stage.classList.toggle('flow', narrow || matchMedia('(pointer:coarse)').matches);
+  canvas.replaceChildren();
+  nodes = new Map(); edges = [];
+  const lines = svg('svg', { 'aria-hidden': 'true' });
+  let w = NW, step;
+  canvas.append(lines);
+  if (narrow) {                                 // телефон: столбик с отступом по поколениям
+    const deep = Math.max(...all.map(n => n.gen));
+    step = 14;
+    w = Math.max(230, stage.clientWidth - 24 - step * deep);
+    all.forEach((n, i) => { n.x = 12 + n.gen * step; n.y = 14 + i * (NH + 12); });
+  } else {
+    wide(t);
+    const top = Math.min(...all.map(n => n.y));
+    all.forEach(n => { n.x = PAD + n.gen * (NW + GX); n.y += 52 - top; });
+    for (let g = 1; g <= Math.max(...all.map(n => n.gen)); g++) {
+      const e = h('div', { cls: 'gen' }, GEN[g] || '');
+      e.style.left = PAD + g * (NW + GX) + 'px';
+      canvas.append(e);
+    }
+  }
+  for (const n of all) {
+    const p = n.p, b = h('button', { type: 'button', cls: 'node ' + p.status, 'data-id': p.id, 'aria-haspopup': 'dialog', onclick: () => go(p.id) },
+      (p.portrait || p.id !== A.root) && portrait(p), h('span', { cls: 'txt' }, h('span', { cls: 'nm' }, p.name),
+        p.id !== A.root && h('span', { cls: 'sub' }, p.role.replace(/^(вероятно|предположительно),?\s+/i, '').replace(/^./, c => c.toUpperCase()).split(',')[0]), h('span', { cls: 'sub' }, years(p)), p.id !== A.root && status(p.status)));
+    Object.assign(b.style, { left: n.x + 'px', top: n.y + 'px', width: w + 'px', height: NH + 'px' });
+    canvas.append(b);
+    if (!nodes.has(p.id)) nodes.set(p.id, { b, n });
+    for (const u of n.up) {
+      const cy = n.y + NH / 2, uy = u.y + NH / 2, mx = n.x + NW + GX / 2;
+      const l = svg('path', { d: narrow ? `M${n.x + step / 2} ${n.y + NH}V${uy}H${u.x}` : `M${n.x + NW} ${cy}H${mx}V${uy}H${u.x}` });
+      if (u.p.status === 'likely' || u.p.status === 'unknown') l.classList.add('dash');
+      edges.push([n.p.id, u.p.id, l]); lines.append(l);
+    }
+  }
+  tree.W = narrow ? stage.clientWidth : Math.max(...all.map(n => n.x)) + NW + PAD;
+  tree.H = Math.max(...all.map(n => n.y)) + NH + 24;
+  lines.setAttribute('width', tree.W); lines.setAttribute('height', tree.H);
+  tree.min = Math.min(.25, tree.fitScale());
+  if (!keep) tree.s = narrow ? 1 : Math.max(.85, Math.min(1, tree.fitScale()));
+  tree.apply();
+  if (!keep) tree.look(0, t.y + NH / 2);
+  light();
+}
+function arrows(e) {
+  const id = e.target.closest?.('.node')?.dataset.id;
+  if (!id || e.ctrlKey || e.metaKey || e.altKey) return;
+  const { n } = nodes.get(id), list = [...nodes.values()];
+  let to;
+  if (narrow && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) to = list[list.findIndex(v => v.n === n) + (e.key === 'ArrowDown' ? 1 : -1)];
+  else if (e.key === 'ArrowRight') to = n.up[0] && nodes.get(n.up[0].p.id);
+  else if (e.key === 'ArrowLeft') to = list.find(v => v.n.up.includes(n));
+  else if (e.key === 'ArrowDown') to = list.filter(v => v.n.gen === n.gen && v.n.y > n.y).sort((a, b) => a.n.y - b.n.y)[0];
+  else if (e.key === 'ArrowUp') to = list.filter(v => v.n.gen === n.gen && v.n.y < n.y).sort((a, b) => b.n.y - a.n.y)[0];
+  else return;
+  e.preventDefault();
+  to?.b.focus();
+}
+
+/* ---------- фильтр и карточки ---------- */
+let line = null, clan = null, query = '';
+let linesBox, clansBox, countBox, listBox, litBox, search;
+const inScope = p => !line || (clan ? p.clan === clan : line.clans.some(c => c.id === p.clan));
+const words = p => norm([p.name, p.maiden, ...(p.aka || [])].filter(Boolean).join(' '));
+const found = p => { const w = words(p); return norm(query).split(/\s+/).every(t => w.includes(t)); };
+const scopeName = () => clan ? line.clans.find(c => c.id === clan).name : line ? line.name : '';
+
+function light() {
+  canvas.classList.toggle('filtered', !!line);
+  const on = new Set();
+  if (line) for (const [id, v] of nodes) if (inScope(v.n.p)) on.add(id);
+  for (const [id, v] of nodes) v.b.classList.toggle('on', on.has(id));
+  const path = new Set(on);                     // путь от владельца к ветви
+  for (let grew = true; grew;) { grew = false; for (const [a, b] of edges) if (path.has(b) && !path.has(a)) { path.add(a); grew = true; } }
+  for (const [, b, l] of edges) { l.classList.toggle('on', path.has(b)); if (path.has(b)) l.parentNode.append(l); }
+  litBox.hidden = !line;
+  if (line) litBox.replaceChildren(h('span', null, 'Подсвечено: ', h('b', null, scopeName())),
+    h('button', { type: 'button', cls: 'plain act', onclick: () => pick(null, null) }, 'Снять'));
+  return on;
+}
+function pick(l, c) {
+  line = l; clan = c;
+  const on = [...light()].map(id => nodes.get(id).n);
+  if (on.length && !narrow) {
+    const x = Math.min(...on.map(n => n.x)), y = on.reduce((s, n) => s + n.y, 0) / on.length;
+    tree.look(x + stage.clientWidth / 2 / tree.s - PAD, y + NH / 2);
+  }
+  filters(); cards();
+}
+function toggle(label, note, pressed, act, k) {
+  return h('button', { type: 'button', 'aria-pressed': String(pressed), 'data-k': k, onclick: act }, h('b', null, label), note && [' ', h('span', null, note)]);
+}
+const count = f => A.people.filter(f).length;
+function filters() {
+  const had = document.activeElement?.dataset?.k;
+  linesBox.replaceChildren(toggle('Все', countPeople(A.people.length), !line, () => pick(null, null), 'all'),
+    ...A.lines.map(l => toggle(l.name, `${l.who} · ${count(p => l.clans.some(c => c.id === p.clan))}`, line === l, () => pick(l, null), 'l-' + l.id)));
+  clansBox.hidden = !line || line.clans.length < 2;
+  clansBox.replaceChildren(...(clansBox.hidden ? [] : [toggle('Вся линия', '', !clan, () => pick(line, null), 'whole'),
+    ...line.clans.map(c => toggle(c.name, count(p => p.clan === c.id), clan === c.id, () => pick(line, c.id), 'c-' + c.id))]));
+  if (had) document.querySelector(`[data-k="${CSS.escape(had)}"]`)?.focus();
+}
+function card(p) {
+  return h('li', null, h('button', { type: 'button', cls: 'card', 'data-id': p.id, 'aria-haspopup': 'dialog', onclick: () => go(p.id) },
+    portrait(p), h('span', { cls: 'txt' }, h('span', { cls: 'nm' }, p.name), h('span', { cls: 'role' }, p.id === A.root ? '' : p.role), h('span', { cls: 'yrs' }, years(p)),
+      h('span', { cls: 'short' }, p.short), h('span', { cls: 'tags' }, p.id !== A.root && status(p.status), p.id !== A.root && h('span', { cls: 'kin' }, p.direct ? 'Прямой предок' : 'Не прямая линия')))));
+}
+function cards() {
+  const scope = A.people.filter(inScope), list = scope.filter(found);
+  countBox.textContent = query.trim() ? `Найдено: ${list.length} из ${scope.length}` : countPeople(list.length);
+  const out = [];
+  for (const l of A.lines) for (const c of l.clans) {
+    const g = list.filter(p => p.clan === c.id);
+    if (!g.length) continue;
+    g.sort((a, b) => b.direct - a.direct || (a.gen ?? 99) - (b.gen ?? 99) || a.name.localeCompare(b.name, 'ru'));
+    out.push(h('section', { cls: 'clan' }, h('h3', null, c.name, h('span', null, countPeople(g.length))), h('ul', { cls: 'grid' }, g.map(card))));
+  }
+  if (!out.length) {
+    const more = line ? A.people.filter(found).length : 0;
+    out.push(h('div', { cls: 'none' }, h('p', null, 'Никого с таким именем не нашлось.'),
+      more ? h('button', { type: 'button', cls: 'plain', onclick: () => pick(null, null) }, `Искать во всех родах (${more})`)
+        : h('button', { type: 'button', cls: 'plain', onclick: () => { search.value = query = ''; cards(); search.focus(); } }, 'Очистить поиск')));
+  }
+  listBox.replaceChildren(...out);
+}
+
+/* ---------- страница ---------- */
+let fitBtn;
+function wholeTree(b) {
+  if (b.textContent === 'Показать целиком') { tree.fit(); b.textContent = 'Обычный размер'; }
+  else { b.textContent = 'Показать целиком'; drawTree(); }
+}
+function page() {
+  canvas = h('div', { cls: 'canvas' });
+  stage = h('div', { cls: 'stage', role: 'group', 'aria-label': 'Древо прямых предков', onkeydown: arrows });
+  litBox = h('div', { cls: 'lit', role: 'status' });
+  linesBox = h('div', { cls: 'lines', role: 'group', 'aria-label': 'Линии' });
+  clansBox = h('div', { cls: 'clans', role: 'group', 'aria-label': 'Роды' });
+  countBox = h('span', { cls: 'count', role: 'status' });
+  listBox = h('div');
+  search = h('input', { type: 'search', id: 'q', autocomplete: 'off', oninput: () => { query = search.value; cards(); } });
+  const zoom = k => { tree.to(tree.s * k); fitBtn.textContent = 'Показать целиком'; };
+  app.replaceChildren(
+    h('header', { cls: 'top' }, h('h1', null, 'Семейный архив'), h('a', { href: '#people', onclick: e => { e.preventDefault(); $('people').scrollIntoView(); search.focus({ preventScroll: true }); } }, 'К карточкам'),
+      h('button', { type: 'button', onclick: logout }, 'Выйти')),
+    h('main', null,
+      h('section', { 'aria-label': 'Древо', id: 'tree' },
+        h('div', { cls: 'bar' }, h('div', { cls: 'legend', 'aria-label': 'Откуда известно', role: 'group' }, Object.keys(STATUS).map(status)),
+          h('div', { cls: 'tools' },
+            h('button', { type: 'button', cls: 'btn sq', 'aria-label': 'Уменьшить', onclick: () => zoom(1 / 1.25) }, '−'),
+            h('button', { type: 'button', cls: 'btn sq', 'aria-label': 'Увеличить', onclick: () => zoom(1.25) }, '+'),
+            h('button', { type: 'button', cls: 'btn', onclick: e => wholeTree(e.currentTarget) }, 'Показать целиком'))),
+        litBox, stage),
+      h('section', { cls: 'people', id: 'people' }, h('h2', null, 'Все родственники'), linesBox, clansBox,
+        h('div', { cls: 'find' }, h('label', { for: 'q' }, 'Поиск по имени'), search, countBox), listBox)));
+  tree = zoomer(stage, canvas, .25, 2.5);
+  fitBtn = app.querySelector('.tools .btn:not(.sq)');
+  gate.hidden = true; app.hidden = false;
+  litBox.hidden = true;
+  drawTree(); filters(); cards();
+  let w = innerWidth, timer;
+  addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { if (innerWidth !== w) { w = innerWidth; fitBtn.textContent = 'Показать целиком'; drawTree(); } }, 150); });
+  addEventListener('beforeprint', () => { treeH = tree.s; tree.s = Math.min(1, 1000 / tree.W, 620 / tree.H); tree.apply(); canvas.style.transform = 'none'; canvas.style.zoom = tree.s; });
+  addEventListener('afterprint', () => { tree.s = treeH; canvas.style.zoom = ''; tree.apply(); });
+}
+async function logout() {
+  await dropKey();
+  history.replaceState(null, '', location.pathname);
+  location.reload();
+}
+
+/* ---------- адрес и кнопка «Назад» ---------- */
+const hashId = () => { try { const m = location.hash.match(/^#person=(.+)$/); return m && byId.has(decodeURIComponent(m[1])) ? decodeURIComponent(m[1]) : null; } catch { return null; } };
+const bare = () => location.pathname + location.search;
+const depth = () => history.state?.d || 0;
+let shown = null, shot = null;
+function go(id) {
+  if (hashId() === id && panel.open) return;
+  history.pushState({ d: depth() + 1 }, '', '#person=' + encodeURIComponent(id));
+  render();
+}
+function leave() {
+  if (depth()) history.go(-depth());
+  else { history.replaceState(null, '', bare()); render(); }
+}
+function render() {
+  let id = hashId();
+  if (id && !depth()) {                         // пришли по прямой ссылке: «Назад» должно закрыть панель
+    const hash = location.hash;
+    history.replaceState(null, '', bare());
+    history.pushState({ d: 1 }, '', hash);
+  }
+  const ph = id ? history.state?.photo : null;
+  if (ph == null) hideShot();
+  if (id !== shown) {
+    shown = id;
+    if (id) details(byId.get(id));
+    else { panel.close(); panel.replaceChildren(); }
+  }
+  root.classList.toggle('locked', !!id);
+  if (ph != null && byId.get(id).media?.[ph]) showShot(byId.get(id), ph);
+}
+addEventListener('popstate', () => A && render());
+for (const d of [panel, viewer]) d.addEventListener('cancel', e => { e.preventDefault(); d === viewer ? history.back() : leave(); });
+panel.addEventListener('close', () => { if (shown && !panel.open) leave(); });
+viewer.addEventListener('close', () => { if (shot != null && !viewer.open) history.back(); });
+panel.addEventListener('click', e => { if (e.target === panel && e.clientX < panel.getBoundingClientRect().left) leave(); });
+
+/* ---------- подробности ---------- */
+const block = (title, ...kids) => h('section', null, h('h3', null, title), kids);
+const list = (title, a) => a?.length ? block(title, h('ul', { cls: 'dots' }, a.map(t => h('li', null, t)))) : null;
+function details(p) {
+  const rel = [];
+  const row = (one, many, arr) => {
+    if (arr.length) rel.push(h('dt', null, arr.length > 1 ? many : one), h('dd', null, arr.map(([q, note]) =>
+      h('div', null, h('button', { type: 'button', cls: 'plain', onclick: () => go(q.id) }, q.name), note, years(q) && h('span', { cls: 'soft' }, ', ' + years(q))))));
+  };
+  const plain = ids => people(ids).map(q => [q, '']);
+  row('Отец', '', plain([p.father])); row('Мать', '', plain([p.mother]));
+  row(p.sex === 'f' ? 'Муж' : p.sex === 'm' ? 'Жена' : 'Супруг', p.sex === 'f' ? 'Мужья' : p.sex === 'm' ? 'Жёны' : 'Супруги', plain(p.spouses || []));
+  const sib = siblings(p);
+  row(sib[0]?.[0].sex === 'f' ? 'Сестра' : 'Брат', sib.every(s => s[0].sex === 'f') ? 'Сёстры' : sib.every(s => s[0].sex === 'm') ? 'Братья' : 'Братья и сёстры', sib);
+  const kids = plain(p.children || []);
+  row(kids[0]?.[0].sex === 'f' ? 'Дочь' : kids[0]?.[0].sex === 'm' ? 'Сын' : 'Ребёнок', 'Дети', kids);
+
+  const facts = [];
+  const fact = (t, v) => v && facts.push(h('dt', null, t), h('dd', null, v));
+  const fem = p.sex === 'f' ? 'Родилась' : p.sex === 'm' ? 'Родился' : 'Рождение';
+  fact(fem, p.born); fact(p.sex === 'f' ? 'Умерла' : p.sex === 'm' ? 'Умер' : 'Смерть', p.died);
+  fact('Места', (p.places || []).join(', ')); fact('В записях также', (p.aka || []).join(', '));
+
+  const links = (p.links || []).map(l => [l.t, webLink(l.u)]).filter(l => l[1]);
+  const title = h('h2', { id: 'p-name', tabindex: '-1' }, p.name);
+  const own = (p.media || []).findIndex(m => m.file === p.portrait);
+  panel.replaceChildren(
+    h('div', { cls: 'phead' }, p.direct && h('button', { type: 'button', cls: 'btn', onclick: () => inTree(p.id) }, 'Показать в древе'),
+      h('button', { type: 'button', cls: 'btn', onclick: leave }, 'Закрыть', h('span', { 'aria-hidden': 'true' }, '×'))),
+    h('div', { cls: 'pbody' },
+      h('div', { cls: 'who' }, (p.portrait || p.status !== 'unknown') && p.id !== A.root ? (own >= 0 ? portrait(p, 'button', { type: 'button', 'aria-label': 'Открыть портрет', onclick: () => openShot(own) }) : portrait(p)) : p.portrait ? portrait(p) : null,
+        h('div', null, title, p.maiden && h('p', null, p.sex === 'm' ? 'При рождении ' : 'В девичестве ', p.maiden), p.role && p.id !== A.root && h('p', null, p.role),
+          p.id !== A.root && h('p', null, status(p.status)), p.id !== A.root && h('p', { cls: 'soft' }, p.direct ? 'Прямой предок' : 'Не прямая линия'))),
+      facts.length > 0 && h('dl', { cls: 'facts' }, facts),
+      p.story?.length ? block('История', p.story.map(t => h('p', null, t))) : p.short && block('История', h('p', null, p.short)),
+      rel.length > 0 && block('Родные', h('dl', { cls: 'rel' }, rel)),
+      p.known?.length > 0 && block('Что знаем', h('ul', { cls: 'known' }, p.known.map(k => h('li', null, h('p', null, k.t), h('div', { cls: 'src' }, status(k.s), k.src))))),
+      p.media?.length > 0 && block('Снимки и документы', h('div', { cls: 'shots' }, p.media.map((m, i) => thumb(m, i)))),
+      list('Что ещё можем найти', p.can_find), list('Что скорее всего не найдём', p.unlikely),
+      links.length > 0 && block('Источники', h('ul', { cls: 'links' }, links.map(([t, u]) => h('li', null, h('a', { href: u, target: '_blank', rel: 'noreferrer noopener' }, t)))))));
+  if (!panel.open) panel.showModal();
+  panel.scrollTop = 0;
+  title.focus({ preventScroll: true });
+}
+const guess = m => m.conf === 'hypothesis' && h('span', { cls: 'guess' }, 'Предположение ');
+function thumb(m, i) {
+  const note = h('span', null, 'Загружаем…');
+  const b = h('button', { type: 'button', cls: 'shot', 'aria-label': 'Открыть крупно: ' + m.cap, onclick: () => openShot(i) }, note);
+  const x = img(m.file, '');
+  x.ready.then(() => note.remove(), () => { note.textContent = 'Не загрузилось. Нажмите, чтобы повторить.'; });
+  b.append(x.e);
+  return h('figure', null, b, h('figcaption', null, guess(m), m.cap));
+}
+function inTree(id) {
+  const show = () => {
+    const v = nodes.get(id);
+    if (!v) return;
+    if (tree.s < .6) { tree.s = .85; tree.apply(); }
+    if (narrow) v.b.scrollIntoView({ block: 'center' });
+    else { $('tree').scrollIntoView(); tree.look(v.n.x + NW / 2, v.n.y + NH / 2); }
+    v.b.focus({ preventScroll: true });
+    v.b.classList.add('flash'); setTimeout(() => v.b.classList.remove('flash'), 1800);
+  };
+  addEventListener('popstate', () => setTimeout(show), { once: true });
+  leave();
+}
+
+/* ---------- крупный просмотр ---------- */
+function openShot(i) { history.pushState({ d: depth() + 1, photo: i }, '', location.hash); render(); }
+function hideShot() { if (shot == null) return; shot = null; viewer.close(); viewer.replaceChildren(); }
+function showShot(p, i) {
+  const m = p.media[i], info = A.media[m.file], many = p.media.length > 1;
+  shot = i;
+  const st = h('div', { cls: 'stage' }), content = h('div', { cls: 'canvas' });
+  let z;
+  const turn = d => { const n = i + d; if (p.media[n]) { history.replaceState({ ...history.state, photo: n }, '', location.hash); render(); } };
+  const btn = (t, label, act, off, c = '') => h('button', { type: 'button', cls: (t.length === 1 ? 'btn sq ' : 'btn ') + c, 'aria-label': label, disabled: off, onclick: act }, t);
+  const close = btn('Закрыть', 'Закрыть просмотр', () => history.back());
+  viewer.replaceChildren(
+    h('div', { cls: 'vbar' }, btn('−', 'Уменьшить', () => z?.to(z.s / 1.4)), btn('+', 'Увеличить', () => z?.to(z.s * 1.4)), btn('Целиком', 'Показать целиком', () => z?.fit(), false, 'full'),
+      many && [btn('‹', 'Предыдущий снимок', () => turn(-1), !i), btn('›', 'Следующий снимок', () => turn(1), i === p.media.length - 1)], h('span', { cls: 'gap' }), close),
+    st, h('p', { cls: 'cap' }, guess(m), m.cap));
+  viewer.onkeydown = e => {
+    if (e.key === 'ArrowLeft') turn(-1); else if (e.key === 'ArrowRight') turn(1);
+    else if (e.key === '+' || e.key === '=') z?.to(z.s * 1.4); else if (e.key === '-') z?.to(z.s / 1.4); else return;
+    e.preventDefault();
+  };
+  if (!viewer.open) viewer.showModal();
+  close.focus();
+  const load = () => {
+    st.replaceChildren(h('p', { cls: 'wait' }, 'Загружаем…'));
+    const x = img(m.file, m.cap);
+    x.ready.then(() => {
+      st.replaceChildren(); content.replaceChildren(x.e);
+      z = zoomer(st, content, 1, 5, true); z.W = info.w; z.H = info.h; z.fit();
+      st.addEventListener('dblclick', e => z.s > z.fitScale() * 1.3 ? z.fit() : z.to(z.fitScale() * 2.5, e.clientX, e.clientY));
+    }).catch(() => st.replaceChildren(h('p', { cls: 'wait' }, 'Не удалось загрузить снимок. ', h('button', { type: 'button', cls: 'btn', onclick: load }, 'Повторить'))));
+  };
+  load();
+}
+
+/* ---------- вход ---------- */
+const say = t => { $('msg').textContent = t; };
+const NET = 'Не удалось загрузить архив. Проверьте интернет и попробуйте ещё раз.';
+function enter() { $('pw').value = ''; page(); render(); }
+$('login').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pw = $('pw').value, b = $('enter');
+  if (!pw.trim()) { say('Введите пароль.'); $('pw').focus(); return; }
+  if (b.disabled) return;
+  say(''); b.disabled = true; b.textContent = 'Открываем…';
+  try {
+    const v = await loadVault(), k = await derive(pw, v);
+    if (await unlock(k, v)) {
+      if ($('keep').checked) await saveKey(k); else await dropKey();
+      enter();
+    } else { say('Пароль не подошёл. Проверьте раскладку и заглавные буквы.'); $('pw').select(); }
+  } catch (err) { if (A) throw err; say(NET); } finally { b.disabled = false; b.textContent = 'Открыть'; }
+});
+(async () => {
+  if (!globalThis.crypto?.subtle) { say('Этот браузер не может открыть архив. Нужен более новый браузер и адрес, который начинается с https.'); $('enter').disabled = true; return; }
+  const k = await savedKey();
+  if (k) {
+    try {
+      if (await unlock(k, await loadVault())) return enter();
+      await dropKey();
+    } catch (err) { if (A) throw err; say(NET); }
+  } else loadVault().catch(() => {});
+  $('pw').focus();
+})();
+}
+</script>
+</body>
+</html>

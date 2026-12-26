@@ -2,193 +2,165 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iYbmT27n4CdQCBCRqP7D3BU/3YuMSm7WBN2fN+CvDcA='; style-src 'sha256-1Jm/Do40CnEfW4E0WCK0X2uQoIzyPhjdoCLI8AxWjdY='; img-src blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kS/1DPXUFbwjcoOjrh9vyD3oQlnbiS9oYswFiiXBWvo='; style-src 'sha256-Lvtq0G78tcT5M7a+vjdaD5qJ2w7tlr1xuYhSpNSnoXk='; img-src blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
 <title>Семейный архив</title>
 <link rel="icon" href="data:,">
-<style>:root{color-scheme:light dark;
---bg:#f3f5f2;--card:#fff;--ink:#17211f;--soft:#4c5956;--line:#c3ccc8;--edge:#7f8d88;
---field:#17403b;--on-field:#f2f7f4;--field-2:#2d5f58;--link:#125a50;--hot:#a63a1e;--tint:#fbe9e2;
---doc:#1b5c4e;--family:#285286;--likely:#7f4b00;--unknown:#55605c;
---serif:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif;
---sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
---gut:max(16px,4vw)}
-@media(prefers-color-scheme:dark){:root{
---bg:#0f1816;--card:#192523;--ink:#e8eeeb;--soft:#aebbb6;--line:#34433f;--edge:#71827c;
---field:#12302c;--on-field:#eef5f2;--field-2:#2c5a53;--link:#8fd6c4;--hot:#f0916f;--tint:#3a231c;
---doc:#8dd3bf;--family:#a2c6f2;--likely:#efbf74;--unknown:#b2beb9}}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
-html.locked{overflow:hidden}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
-h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;text-wrap:balance}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;touch-action:manipulation}
-a{color:var(--link);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-svg.i{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+<style>/* Семейная книга: древо рядами поколений, панель человека, листы семей, вопросы к родным */
+:root{color-scheme:light;
+--bg:#f4f1ea;--surface:#fffefb;--soft:#faf7f0;--ink:#2b2723;--muted:#6b645b;--line:#e6e0d5;--line-2:#cfc6b7;
+--accent:#4a3f7d;--accent-bg:#efecf6;--green:#3f6a4c;--gold:#c39a4e;--fam:#8a5a14;--fam-bg:#faf1de;--hyp:#5d6b73;--hyp-line:#9aa6ab;--hyp-bg:#eef1f1;--gap:#a03d2c;--gap-bg:#fbeeea;
+--serif:"PT Serif",Georgia,"Noto Serif","Times New Roman",serif;--sans:"PT Sans","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;
+--shadow:0 1px 2px rgba(70,55,30,.08),0 6px 22px rgba(70,55,30,.07)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--serif);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-weight:700;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2rem,5.2vw,3.1rem)}h2{font-size:clamp(1.5rem,3.2vw,2rem)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}
+.btn{min-height:44px;padding:.4rem .8rem;border:1px solid var(--line-2);border-radius:6px;background:transparent;font-size:.98rem;text-align:left}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.lk{min-height:44px;padding:.3rem .2rem;border:0;background:none;color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:.98rem}
+.in{display:inline;padding:0;border:0;background:none;color:var(--accent);text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 
-.gate{position:relative;min-height:100vh;min-height:100dvh;display:grid;align-items:center;padding:24px var(--gut);background:var(--field);overflow:hidden}
-.gate-art{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--field-2);stroke-width:2}
-.art-boxes{fill:var(--field)}
-.login{position:relative;width:min(100%,400px);margin:auto;padding:32px 28px;background:var(--card);border-radius:4px;display:grid;gap:12px}
-.login h1{font-size:34px;margin-bottom:12px}
-.login>label:not(.check){font-weight:600}
-input[type=password],input[type=search]{width:100%;min-height:50px;padding:8px 14px;font-size:18px;background:var(--bg);border:1.5px solid var(--edge);border-radius:4px;-webkit-appearance:none;appearance:none}
-.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
-.check input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--doc)}
-.primary{min-height:50px;border:0;border-radius:4px;background:var(--field);color:var(--on-field);font-weight:600;font-size:18px}
-.primary:hover{background:var(--field-2)}.primary[disabled]{opacity:.75;cursor:progress}
-@media(prefers-color-scheme:dark){.primary{background:#2c6a60}.primary:hover{background:#357a6f}}
-.msg{color:var(--hot);min-height:1.55em}
+.gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+.login{width:min(100%,420px);padding:2rem 1.8rem;background:var(--surface);border-radius:10px;box-shadow:var(--shadow);display:grid;gap:.75rem}
+.login h1{font-size:2.1rem}
+.login input[type=password]{width:100%;min-height:50px;padding:.5rem .8rem;font-size:1.1rem;border:1px solid var(--line-2);border-radius:6px;background:var(--soft)}
+.check{display:flex;gap:.6rem;align-items:center;min-height:44px;cursor:pointer}.check input{width:22px;height:22px;margin:0;accent-color:var(--accent)}
+.primary{min-height:50px;border:0;border-radius:6px;background:var(--accent);color:#fff;font-weight:700;font-size:1.05rem}
+.primary:hover{background:#3b3266}.primary[disabled]{opacity:.7;cursor:progress}
+.msg{color:var(--gap);min-height:1.6em}
 
-.top{background:var(--field);color:var(--on-field);padding:14px var(--gut);display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
-.top h1{font-size:28px;margin-right:auto}
-.top a,.top button{color:inherit;min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0 2px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-.top :focus-visible{outline-color:#fff}
-.bar{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;padding:12px var(--gut)}
-.legend{display:flex;flex-wrap:wrap;gap:4px 20px;margin-right:auto;font-size:15px}
-.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
-.st.doc{color:var(--doc)}.st.family{color:var(--family)}.st.likely{color:var(--likely)}.st.unknown{color:var(--unknown)}
-.tools{display:flex;gap:8px;align-items:center}
-.btn{min-height:44px;min-width:44px;padding:0 14px;border:1.5px solid var(--edge);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:inherit}
-.btn:hover{border-color:var(--ink)}
-.btn.sq{padding:0;font-size:22px}
-.lit{padding:0 var(--gut) 12px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
-.plain{background:none;border:0;padding:0;min-height:44px;color:var(--link);text-decoration:underline;text-underline-offset:3px;text-align:left}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.top{padding-block:3rem 1.8rem}
+.lead{font-size:1.06rem;margin-top:.7rem;max-width:68ch;text-wrap:pretty}
+.sum{margin-top:.6rem;color:var(--muted);max-width:68ch}
+section{padding-block:1.6rem 2.6rem}
+.hint{color:var(--accent);font-style:italic;margin:.5rem 0 .6rem}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:.8rem;font:15px/1.5 var(--sans)}
+.key{display:inline-flex;align-items:center;gap:.4rem}
+.key::before{content:"";width:1.5rem;height:.85rem;border-radius:4px;border:1.5px solid var(--green);background:var(--surface);flex:none}
+.key.family::before{border-color:var(--gold);background:var(--fam-bg)}.key.likely::before{border-color:var(--hyp-line);background:var(--hyp-bg)}.key.unknown::before{border:1.5px dashed var(--gap);background:var(--gap-bg)}
 
-.stage{display:flex;overflow:hidden;height:max(420px,calc(100vh - 170px));border-block:1px solid var(--line);background:var(--bg);cursor:grab;user-select:none;-webkit-user-select:none;scroll-padding:30px;scroll-behavior:auto;touch-action:pan-x pan-y;position:relative}
-.stage.flow{height:auto;overflow-x:auto;overflow-y:hidden}
-.stage.drag,.stage.drag *{cursor:grabbing!important}
-.sizer{margin:auto;flex:none;position:relative}
-.canvas{position:absolute;left:0;top:0;transform-origin:0 0}
-.canvas>svg{position:absolute;left:0;top:0;fill:none;stroke:var(--edge);stroke-width:2;overflow:visible}
-.canvas path.dash{stroke-dasharray:7 6}
-.canvas path.on{stroke:var(--hot);stroke-width:3.5}
-.gen{position:absolute;top:16px;color:var(--soft);font-size:15px;font-weight:600}
-.node{position:absolute;display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px 7px 7px;background:var(--card);border:1.5px solid var(--edge);border-radius:4px;overflow:hidden;line-height:1.25}
-.node:hover{border-color:var(--ink)}
-.node.unknown{border-style:dashed}
-.node:focus-visible{outline-offset:1px}
-.canvas.filtered .node:not(.on){background:transparent;border-color:var(--line)}
-.canvas.filtered .node:not(.on) .pic{opacity:.45}
-.canvas.filtered .node:not(.on) .nm{color:var(--soft);font-weight:500}
-.node.on{border-color:var(--hot);border-width:2.5px;background:var(--tint)}
-.node.flash{outline:4px solid var(--hot);outline-offset:3px}
-.txt{display:block;flex:1}
-.nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:650;font-size:16px;line-height:1.2}
-.sub{display:block;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.node .st{font-size:14px}
-.pic{flex:none;position:relative;display:grid;place-items:center;width:64px;height:86px;background:var(--line);color:var(--soft);border-radius:2px;overflow:hidden;font:600 20px var(--serif)}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.more{max-width:74ch}.more p{color:var(--muted);padding-bottom:.4rem}.more li{color:var(--muted);padding:0 0 .45rem 1rem;position:relative}
+.more li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--line-2)}
+details.part>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.5rem;list-style:none;color:var(--accent)}
+summary::-webkit-details-marker{display:none}
+details.part>summary::before{content:"";width:.38rem;height:.38rem;border:solid var(--accent);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);flex:none}
+details.part[open]>summary::before{transform:rotate(45deg)}
+summary i{font-style:normal;color:var(--muted)}
 
-.people{padding:clamp(32px,5vw,60px) var(--gut) 80px;max-width:1500px;margin:auto}
-.people h2{font-size:clamp(28px,4vw,38px);margin-bottom:18px}
-.lines{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.lines button,.clans button{background:var(--card);border:1.5px solid var(--edge);border-radius:4px;text-align:left;padding:10px 14px;min-height:48px}
-.lines button{display:grid;align-content:center}
-.lines b{font-weight:650;line-height:1.25}.lines span{font-size:15px;color:var(--soft)}
-.lines button:hover,.clans button:hover{border-color:var(--ink)}
-[aria-pressed=true]{background:var(--field)!important;color:var(--on-field)!important;border-color:var(--field)!important}
-[aria-pressed=true] span{color:inherit!important}
-.clans{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.find{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:18px}
-.find label{font-weight:600}.find input{flex:0 1 360px;background:var(--card)}
-.find input::-webkit-search-cancel-button{width:20px;height:20px}
-.count{color:var(--soft)}
-.clan{margin-top:34px}.clan h3{font-size:25px;margin-bottom:12px;display:flex;gap:10px;align-items:baseline}
-.clan h3 span{font:400 16px var(--sans);color:var(--soft)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
-.grid li{display:grid}
-.card{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px}
-.card:hover{border-color:var(--ink)}
-.card .pic{width:78px;height:102px;font-size:26px}
-.card .nm{font:600 20px/1.2 var(--serif);display:block;overflow-wrap:break-word}
-.card .txt>*{display:block}.card .role{font-size:16px;margin-top:3px}.card .yrs{font-size:16px;color:var(--soft)}
-.card .short{font-size:16px;line-height:1.4;margin-top:6px}
-.card .tags{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px;font-size:15px}
-.kin{color:var(--soft)}
-.none{margin-top:32px;font-size:19px}
+.find{margin-top:.6rem;max-width:44rem}.find label{display:block;margin-bottom:.3rem}
+.find input{width:100%;max-width:26rem;min-height:46px;padding:.5rem .8rem;border:1px solid var(--line-2);border-radius:6px;background:var(--surface);-webkit-appearance:none;appearance:none}
+.found{display:flex;flex-wrap:wrap;gap:.4rem;max-height:16rem;overflow-y:auto}.found:not(:empty){margin-top:.6rem;padding:3px}
+.found .btn{background:var(--surface)}.found small{display:block;color:var(--muted);font:14px/1.4 var(--sans)}.found p{color:var(--muted)}
 
-dialog{color:var(--ink);border:0;padding:0;margin:0;max-width:none;max-height:none}
-dialog::backdrop{background:rgba(5,15,13,.55)}
-.panel{position:fixed;inset:0 0 0 auto;width:min(100%,720px);height:100%;background:var(--card);overflow-y:auto;overscroll-behavior:contain}
-.phead{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;gap:8px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
-.phead .btn:first-child{margin-right:auto}
-.pbody{padding:24px clamp(18px,5vw,40px) 60px}
-.who{display:flex;gap:22px;align-items:flex-start}
-.who .pic{width:132px;height:172px;font-size:42px;border:0;padding:0}
-.who h2{font-size:clamp(26px,5vw,34px);outline:0;overflow-wrap:break-word}
-.who p{margin-top:6px}.soft{color:var(--soft)}
-.facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin-top:20px}
-.facts dt{color:var(--soft)}
-.pbody section{margin-top:34px}.pbody h3{font-size:23px;margin-bottom:10px}
-.pbody section>p+p{margin-top:12px}
-.rel{display:grid;grid-template-columns:max-content 1fr;gap:2px 18px}
-.rel dt{color:var(--soft);padding-top:9px}
-.rel button{min-height:44px;overflow-wrap:break-word}
-.known li{padding:12px 0;border-top:1px solid var(--line)}
-.known .src{display:flex;flex-wrap:wrap;gap:0 14px;font-size:15px;margin-top:3px;color:var(--soft)}
-.dots li{position:relative;padding:5px 0 5px 22px}
-.dots li::before{content:"";position:absolute;left:2px;top:1.05em;width:9px;height:2px;background:var(--edge)}
-.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:18px 14px}
-.shot{display:block;width:100%;height:210px;border:1px solid var(--line);background:var(--bg);padding:0;border-radius:2px;position:relative;overflow:hidden;color:var(--soft);font-size:15px}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.shots figcaption{font-size:15px;line-height:1.4;margin-top:6px}
-.guess{display:block;color:var(--likely);font-weight:650}
-.links a{display:inline-block;padding:9px 0;overflow-wrap:anywhere}
+/* древо */
+.treewrap{margin-inline:calc(50% - 50vw + 24px);padding:.6rem 0 1rem}
+.treewrap svg{display:block;overflow:visible}
+svg text{user-select:none;-webkit-user-select:none}
+.box{fill:var(--surface);stroke:var(--line-2);stroke-width:1.3}
+.doc .box{stroke:var(--green)}.family .box{stroke:var(--gold);fill:var(--fam-bg)}.likely .box{stroke:var(--hyp-line);fill:var(--hyp-bg)}.unknown .box{stroke:var(--gap);fill:var(--gap-bg);stroke-dasharray:5 4}
+.sn{font-family:var(--serif);font-weight:700;fill:var(--ink)}.sn.unk{font-weight:400;font-style:italic;fill:var(--muted)}.nm{font-family:var(--serif);fill:var(--ink)}.dt{font-family:var(--sans);fill:var(--muted)}
+.unknown .sn,.unknown .nm{fill:var(--gap)}
+.edge{stroke:#b3a893;stroke-width:2;fill:none;opacity:.75}.pair{stroke:#b3a893;stroke-width:1.4;stroke-dasharray:2 3}.rule{stroke:var(--line-2)}
+.band{font:700 24px var(--serif);fill:var(--ink)}.gen{font:13px var(--sans);fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.pers{cursor:pointer;outline:none}
+.pers:hover .box{fill:#fff;stroke:var(--accent);stroke-width:2}.pers:focus-visible .box{stroke:var(--ink);stroke-width:3}
+.pers.on .box{fill:#fff;stroke:var(--accent);stroke-width:3;stroke-dasharray:none}
 
-.viewer{position:fixed;inset:0;width:100%;height:100%;background:#0c1211;color:#eef3f1}
-.viewer[open]{display:flex;flex-direction:column}
-.vbar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;align-items:center}
-.viewer .btn{background:#1d2826;border-color:#74837e;color:#eef3f1}.viewer .btn[disabled]{opacity:.4;cursor:default}
-.vbar .gap{margin-left:auto}
-.viewer .stage{flex:1;height:auto;min-height:0;overflow:auto;background:none;border:0}
-.viewer .stage img{display:block;width:100%;height:100%}
-.viewer :focus-visible{outline-color:#fff}
-.viewer .guess{color:#efbf74;display:inline}
-.viewer .cap{padding:12px 18px max(14px,env(safe-area-inset-bottom));max-height:26vh;overflow:auto}
-.wait{margin:auto;padding:20px;text-align:center}
+/* выбор семьи */
+.rods{margin:1.2rem 0 1rem}
+.rod{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.1rem .7rem;width:100%;min-height:44px;padding:.35rem .6rem;border:0;border-radius:6px;background:none;text-align:left}
+.rod b{font-size:1.02rem}.rod span{color:var(--muted);font-size:.94rem;line-height:1.4}.rod i{font:normal 14px var(--sans);color:var(--muted)}
+.rod.all{max-width:22rem}.rod.side{border-bottom:1.5px solid var(--line-2);border-radius:6px 6px 0 0}.rod.all b,.rod.side b{font-size:1.18rem}
+.rod:hover{background:var(--surface);color:var(--accent)}.rod[aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(70,55,30,.14)}.rod[aria-pressed=true] span{color:inherit}
+.fams{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:.8rem}
+.fams li{position:relative;padding-left:1.3rem}.fams li.l1{padding-left:2.7rem}.fams li.l2{padding-left:4.1rem}
+.fams .el{position:absolute;pointer-events:none;border:solid #cabfae;border-width:0 0 1.5px 1.5px;border-bottom-left-radius:8px;width:.75rem;left:.45rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1rem}
+.cur{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:.3rem 1rem;background:var(--bg);box-shadow:0 1px 0 var(--line-2);padding:.5rem 0}
+.cur p{min-width:0;line-height:1.35}.cur b{font-size:1.25rem}.cur span{color:var(--muted);margin-left:.3rem}.cur .btn{flex:none;background:var(--surface)}
 
-@media(max-width:1000px){.lines{grid-template-columns:repeat(2,minmax(0,1fr))}.lines button:first-child{grid-column:1/-1}}
-@media(max-width:699px){
-.top h1{font-size:25px;flex-basis:100%}
-.legend{display:grid;grid-template-columns:max-content max-content;gap:4px 22px}
-.tools{width:100%}.tools .btn:not(.sq){flex:1}
-.panel{width:100%}.who{gap:16px}.who .pic{width:104px;height:136px}
-.facts,.rel{grid-template-columns:1fr;gap:0}.facts dd{margin-bottom:8px}
-.find input{flex-basis:100%}
-.vbar .full{display:none}}
-@media(prefers-reduced-motion:no-preference){.panel[open]{animation:in .18s ease-out}@keyframes in{from{transform:translateX(24px);opacity:0}}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{
-@page{size:A4 landscape;margin:12mm}
-:root{--bg:#fff;--card:#fff;--ink:#000;--soft:#333;--line:#bbb;--edge:#666;--field:#fff;--on-field:#000;--doc:#1b5c4e;--family:#285286;--likely:#7f4b00;--unknown:#444;--link:#000;--hot:#a63a1e;--tint:#fff}
-html.locked{overflow:visible}
-.tools,.top a,.top button,.lines,.clans,.find,.phead,.plain.act,.viewer{display:none!important}
-.top,.bar,.lit,.people{padding-left:0;padding-right:0}
-.stage,.stage.flow{height:auto;overflow:visible;border:0;display:block}.sizer{margin:0;break-inside:avoid}
-.people{break-before:page}.card,.known li,.shots figure{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}
-html.locked #app{display:none}
-.panel{position:static;width:auto;height:auto;overflow:visible}dialog::backdrop{display:none}
-.rel button{min-height:0;color:#000;text-decoration:none}.rel dt{padding:0}
-.links a::after{content:" (" attr(href) ")";font-size:12px}}
+/* листы семей */
+.line{background:var(--surface);border-radius:10px;box-shadow:var(--shadow);padding:1.5rem 1.7rem 1.3rem;margin-top:1.5rem;scroll-margin-top:84px}
+.line>h3{font-size:1.6rem}.how{margin-top:.15rem;color:var(--muted);max-width:72ch}
+.story{max-width:76ch}.story p+p,.txt p+p{margin-top:.5rem}
+.grp{font-size:1.08rem;font-weight:700;margin-top:1.4rem}
+.people{margin-top:.6rem;border-top:1px solid var(--line)}
+.card{border-bottom:1px solid var(--line);scroll-margin-top:84px}.card:last-child{border-bottom:0}
+.card.hit{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.row>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) 9.5rem 6.5rem 1rem;align-items:center;gap:.2rem 1rem;min-height:56px;padding:.6rem .5rem;border-radius:6px}
+.row>summary::after{content:"";width:.42rem;height:.42rem;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px);justify-self:end}
+.row[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.row>summary:hover{background:var(--soft)}.row>summary b{font-size:1.08rem;line-height:1.3}.row[open]>summary b{color:var(--accent)}
+.yr{font:15px/1.4 var(--sans);color:var(--muted)}.rel{line-height:1.4}
+.tag{font:14px/1.4 var(--sans);white-space:nowrap}.tag.doc{color:var(--green)}.tag.family{color:var(--fam)}.tag.likely{color:var(--hyp)}.tag.unknown{color:var(--gap)}
+.rb{padding:.1rem .5rem 1.2rem;max-width:78ch}
+.face{float:right;width:112px;height:140px;margin:0 0 .7rem 1rem;border-radius:8px;overflow:hidden;background:var(--line);padding:0;border:0}.face img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.chain{margin-bottom:.7rem}.chain>span,dt{font-family:var(--sans);font-size:.94rem;color:var(--muted)}.chain>span{margin-right:.35rem}
+@media(max-width:860px){.rb dl{clear:both}}
+dl{display:grid;grid-template-columns:minmax(6.5rem,auto) minmax(0,1fr);gap:.15rem .8rem}dt{padding-top:.08rem}
+.part{margin-top:.7rem;clear:none}.part h4{font-size:1.02rem;font-weight:700;margin-bottom:.2rem}details.part{margin-top:0}details.part:first-of-type{margin-top:.5rem}
+.part>.dots li{padding:0 0 .4rem 1rem;position:relative}.part>.dots li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--line-2)}
+.facts li{padding:.45rem 0;border-top:1px solid var(--line)}.facts li:first-child{border-top:0}.facts small{display:block;font:14px/1.5 var(--sans);color:var(--muted)}
+.file{display:grid;grid-template-columns:104px minmax(0,1fr);gap:.8rem;width:100%;text-align:left;padding:.5rem;margin:0 0 .5rem;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.file:hover{border-color:var(--accent)}.file .th{width:104px;height:76px;border-radius:4px;background:var(--line);overflow:hidden;display:block}.file img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.file .cp{font:15px/1.45 var(--sans)}.file em{font-style:normal;color:var(--gap)}
+.btns{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+
+/* вопросы */
+.fq{margin-top:1.3rem;border-top:1px solid var(--line-2)}.fq>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:.5rem;padding:.7rem .5rem .2rem;font-weight:700;font-size:1.25rem}.fq>summary i{font-weight:400}
+.fq-in{padding:0 .5rem .4rem;max-width:76ch}.qs{counter-reset:q;margin-top:.4rem;max-width:76ch}
+.qs li{counter-increment:q;display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:0 .7rem;padding-block:.6rem}.qs li::before{content:counter(q);grid-row:1;color:var(--muted);font-size:1.08rem}.qs li>*{grid-column:2}
+.q{font-size:1.1rem;font-weight:700;line-height:1.4}.ctx{margin-top:.2rem}
+.foot{padding-block:2rem 3rem;color:var(--muted);font-size:.95rem;max-width:76ch}
+
+/* панель человека */
+.sheet{position:fixed;z-index:10;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--surface);box-shadow:-10px 0 40px rgba(70,55,30,.18);overflow-y:auto;overscroll-behavior:contain;padding:0 1.1rem max(1.2rem,env(safe-area-inset-bottom,0px))}
+.sheet.left{left:0;right:auto;box-shadow:10px 0 40px rgba(70,55,30,.18)}
+.sheet-bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:var(--surface);padding:.5rem 0;border-bottom:1px solid var(--line);margin-bottom:.9rem}
+.sheet-bar span{font:.88rem/1.35 var(--sans);color:var(--muted)}
+.sheet h2{font-size:1.45rem;color:var(--accent)}.sheet .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem;margin:.3rem 0 .8rem}.sheet .rb{padding:0}.sheet dl{clear:both}
+.kin{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--line)}.kin p{font:.9rem/1.4 var(--sans);color:var(--muted);margin:.5rem 0 .3rem}.kin p:first-child{margin-top:0}
+.tofam{display:block;width:100%;margin-top:1rem;text-align:center;background:var(--accent-bg);border-color:var(--accent);color:var(--accent);font-weight:700}
+
+/* снимок */
+.view{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}
+.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.v-bar,.v-cap{padding:.6rem max(1rem,env(safe-area-inset-left,0px));background:var(--surface)}
+.v-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;border-bottom:1px solid var(--line)}.v-bar b{flex:1 1 12rem;font-size:1.1rem;line-height:1.3}.v-bar .btn{min-width:44px;text-align:center}
+.v-img{overflow:auto;background:#1b2026;cursor:grab;display:flex}.v-img img{display:block;margin:auto;max-width:none;flex:none}.v-img p{margin:auto;padding:1rem;color:#e4ebf1}
+.v-cap{border-top:1px solid var(--line);max-height:28vh;overflow:auto;padding-bottom:max(.6rem,env(safe-area-inset-bottom,0px))}.v-cap em{font-style:normal;color:var(--gap)}
+
+@media(max-width:860px){
+body{font-size:16.5px}.top{padding-block:2rem 1.2rem}.treewrap{margin-inline:0}.band{font-size:20px}.gen{font-size:12px}
+.fams{grid-template-columns:1fr;gap:1.3rem}.rod{grid-template-columns:minmax(0,1fr) auto}.rod span{grid-column:1;grid-row:2}.rod i{grid-column:2;grid-row:1}.rod.all{max-width:none}
+.cur span{display:block;margin:0}.cur .btn{max-width:9rem}
+.line{padding:1.1rem 1rem;border-radius:8px}.row>summary{grid-template-columns:minmax(0,1fr) auto 1rem;padding:.65rem .1rem;gap:.12rem .7rem}
+.row>summary b{grid-column:1/3;grid-row:1}.row>summary::after{grid-column:3;grid-row:1}.rel{grid-column:1/4;grid-row:2}.yr{grid-column:1;grid-row:3}.row .tag{grid-column:2/4;grid-row:3;justify-self:end}
+.rb,.fq-in{padding-inline:.1rem}.fq>summary{padding-inline:.1rem}
+.sheet,.sheet.left{top:auto;left:0;right:0;width:100%;height:62vh;height:62dvh;border-radius:12px 12px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+body.opened{padding-bottom:62vh}
+}
+@media(prefers-reduced-motion:no-preference){.rod,.row>summary,.box{transition:background-color .15s,fill .15s,stroke .15s}}
+@media print{.find,.jump,.rods,.bar,.btn,.lk,.sheet,.cur{display:none!important}.line{box-shadow:none;break-inside:auto}body{background:#fff}}
 </style>
 </head>
 <body>
 <main id="gate" class="gate">
-  <svg class="gate-art" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <g class="art-lines"><path d="M150 350H230M230 170V530M230 170H310M230 530H310M430 170H500M500 80V260M500 80H570M500 260H570M430 530H500M500 440V620M500 440H570M500 620H570M690 80H750M750 35V125M750 35H900M750 125H900M690 260H750M750 215V305M750 215H900M750 305H900M690 440H750M750 395V485M750 395H900M750 485H900M690 620H750M750 575V665M750 575H900M750 665H900"/></g>
-    <g class="art-boxes"><path d="M30 310h120v80H30zM310 130h120v80H310zM310 490h120v80H310zM570 45h120v70H570zM570 225h120v70H570zM570 405h120v70H570zM570 585h120v70H570z"/></g>
-  </svg>
   <form id="login" class="login" autocomplete="on" novalidate>
     <h1>Семейный архив</h1>
+    <p class="muted">Книга открывается по паролю, который знают родные.</p>
     <label for="pw">Пароль</label>
     <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="msg">
     <label class="check"><input id="keep" type="checkbox"><span>Запомнить на этом устройстве</span></label>
@@ -197,16 +169,15 @@ html.locked #app{display:none}
     <noscript><p class="msg">Для просмотра включите JavaScript в браузере.</p></noscript>
   </form>
 </main>
-<div id="app" hidden></div>
-<dialog id="panel" class="panel" aria-labelledby="p-name"></dialog>
-<dialog id="viewer" class="viewer" aria-label="Просмотр снимка"></dialog>
+<div id="app" class="wrap" hidden></div>
+<aside id="sheet" class="sheet" role="dialog" aria-label="Подробности о человеке" hidden></aside>
+<dialog id="view" class="view" aria-label="Просмотр снимка"></dialog>
 <script>'use strict';
 {
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 const enc = new TextEncoder();
-const gate = $('gate'), app = $('app'), panel = $('panel'), viewer = $('viewer');
-const root = document.documentElement;
+const gate = $('gate'), app = $('app'), sheet = $('sheet'), view = $('view');
 
 /* ---------- мелкие помощники: только DOM и текст, без разметки из данных ---------- */
 function h(tag, props, ...kids) {
@@ -229,18 +200,6 @@ function svg(tag, attrs) {
   const e = document.createElementNS(NS, tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
   return e;
-}
-const ICON = {
-  doc: 'M4 1.5h5.5L13 5v9.5H4zM9.5 1.5V5H13M6.5 8.5h4M6.5 11.5h4',
-  family: 'M2 2.5h12v8.5H8L4.5 14v-3H2z',
-  likely: 'M2 6.5c2-2.6 4-2.6 6 0s4 2.6 6 0M2 11c2-2.6 4-2.6 6 0s4 2.6 6 0',
-  unknown: 'M5 5.5a3 3 0 1 1 4.3 2.7C8.3 8.8 8 9.3 8 10.3M8 13.4v.1'
-};
-const STATUS = { doc: 'Документ', family: 'Со слов семьи', likely: 'Вероятно', unknown: 'Пока не известно' };
-function status(s) {
-  const i = svg('svg', { viewBox: '0 0 16 16', class: 'i', 'aria-hidden': 'true' });
-  i.append(svg('path', { d: ICON[s] }));
-  return h('span', { cls: 'st ' + s }, i, STATUS[s]);
 }
 function webLink(u) {
   try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : null; } catch { return null; }
@@ -331,12 +290,6 @@ function img(name, alt) {
   const ready = picture(name).then(u => { e.src = u; e.hidden = false; });
   return { e, ready };
 }
-function portrait(p, tag, props) {
-  const box = h(tag || 'span', { cls: 'pic', ...props }, h('span', { 'aria-hidden': 'true' }, initials(p)));
-  if (p.portrait) { const i = img(p.portrait, ''); i.ready.catch(() => {}); box.append(i.e); }
-  return box;
-}
-
 /* ---------- сведения о людях ---------- */
 /* годы коротко, но без потери смысла: «после», «до», «ок.», «?», пропуск без вести */
 function year(s) {
@@ -353,298 +306,339 @@ function year(s) {
   if (or && or[1] !== y[0]) return y[0] + ' или ' + or[1];
   return about ? about + y[0] : y[0] + (/вероятно|возможно|\?/i.test(s) ? '?' : '');
 }
-function years(p) {
-  const b = year(p.born);
-  let d = year(p.died);
-  const lost = d && /пропал/i.test(p.died);
-  if (lost) d = (p.sex === 'f' ? 'пропала ' : 'пропал ') + (/^\d/.test(d) ? 'в ' : '') + d;
-  return b && d ? b + ' – ' + d : b ? 'род. ' + b : d ? (lost ? d : 'ум. ' + d) : '';
-}
-function initials(p) {
-  if (p.id === A.root) return '';
-  if (p.status === 'unknown') return '?';
-  const w = p.name.replace(/\([^)]*\)/g, ' ').split(',')[0].split(/\s+/).filter(x => /^\p{Lu}/u.test(x));
-  if (w.length < 2) return w[0]?.[0] || '?';
-  return /(ович|евич|ич|овна|евна|ична)$/.test(w[1]) ? w[0][0] + w[1][0] : w[1][0] + w[0][0];
-}
-const people = ids => ids.map(i => byId.get(i)).filter(Boolean);
-function siblings(p) {
-  const out = [];
-  for (const q of A.people) {
-    if (q === p) continue;
-    const f = p.father && q.father === p.father, m = p.mother && q.mother === p.mother;
-    if (!f && !m) continue;
-    const half = p.father && p.mother && q.father && q.mother && !(f && m);
-    out.push([q, half ? (f ? ' (по отцу)' : ' (по матери)') : '']);
+const short = { doc: 'документ', family: 'со слов', likely: 'вероятно', unknown: 'неизвестно' };
+function years(p, brief) {
+  const b = year(p.born), d = year(p.died), late = p.living === false || (b && +b.match(/\d{4}/)[0] < 1920);
+  if (b && d) {
+    if (/пропал/i.test(p.died)) return brief ? `${b}–${d} (?)` : `${b}, пропал в ${d}`;
+    return /[^\d]/.test(b + d) ? `${b} – ${d}` : `${b}–${d}`;
   }
+  if (b) return late && !/[–и?]/.test(b) ? b + '–?' : 'р. ' + b;
+  if (d) return /^\d{4}$/.test(d) ? '?–' + d : 'ум. ' + d;
+  return '';
+}
+const MONTH = ['январ', 'феврал', 'март', 'апрел', 'ма', 'июн', 'июл', 'август', 'сентябр', 'октябр', 'ноябр', 'декабр'];
+const month = (n, end) => MONTH[n - 1] + (n === 3 || n === 8 ? (end === 'я' ? 'а' : 'е') : end === 'я' ? 'я' : n === 5 ? 'е' : 'е');
+const nice = s => s.replace(/(\d{2})\.(\d{2})\.(\d{4})/g, (_, d, m, y) => `${+d} ${month(+m, 'я')} ${y}`)
+  .replace(/(^|\s)(\d{2})\.(\d{4})/g, (_, a, m, y) => `${a}${month(+m, 'е')} ${y}`);
+
+const people = ids => (ids || []).map(i => byId.get(i)).filter(Boolean);
+const clans = () => A.lines.flatMap(l => l.clans);
+const clanOf = p => clans().find(c => c.id === p.clan);
+const sideOf = p => A.lines.find(l => l.clans.some(c => c.id === p.clan)).id;
+const HOME = () => { const o = byId.get(A.root); return [o, byId.get(o.father), byId.get(o.mother)]; };
+/* семья по рождению и ещё семьи, куда человек вошёл через детей */
+function clansOf(p) { return new Set([p.clan, ...people(p.children).map(c => c.clan)]); }
+const treeName = p => p.tree[1] ? [p.tree[1], p.tree[2], p.tree[0]].filter(Boolean).join(' ') : p.tree[2][0].toUpperCase() + p.tree[2].slice(1) + ', имя неизвестно';
+const title = p => p.status === 'unknown' && p.tree ? treeName(p) : p.name;
+function first(p) {
+  if (p.tree) return p.tree[1];
+  if (p.status === 'unknown' || / и /.test(p.name.replace(/, дочь.*/, ''))) return null;
+  const w = p.name.replace(/\([^)]*\)/g, ' ').split(',')[0].trim().split(/\s+/);
+  return w.length > 1 && !/(ович|евич|ич|овна|евна|ична)$/.test(w[1]) ? w[1] : w[0];
+}
+function siblings(p) {
+  return A.people.filter(q => q !== p && ((p.father && q.father === p.father) || (p.mother && q.mother === p.mother)));
+}
+function chain(p) {
+  const path = id => {                          // от хозяина книги вверх к прямому предку
+    if (id === A.root) return [];
+    for (const q of A.people) if (q.direct && (q.father === id || q.mother === id)) return [...path(q.id), byId.get(id)];
+    return [];
+  };
+  const step = (q, i) => i ? (q.sex === 'f' ? 'мать' : 'отец') : q.sex === 'f' ? 'мама' : 'папа';
+  const line = a => a.map((q, i) => (i ? (a[i - 1].sex === 'f' ? 'её ' : 'его ') : '') + step(q, i) + ' ' + (first(q) || '(имя неизвестно)'));
+  if (p.id === A.root) return null;
+  if (p.direct) return ['Вы', ...line(path(p.id))].join(' → ');
+  const join = (up, word) => ['Вы', ...line(path(up.id)), (up.sex === 'f' ? 'её ' : 'его ') + word].join(' → ');
+  const up = byId.get(p.father) || byId.get(p.mother);
+  if (up?.direct) {
+    const many = / и /.test(p.name.replace(/, дочь.*/, '')), who = many ? null : first(p) || (/^\S+,/.test(p.name) ? p.name.split(',')[0] : null);
+    if (many) return join(up, p.status === 'unknown' ? 'другие дети (имена неизвестны)' : 'сыновья ' + p.name);
+    return join(up, (p.sex === 'f' ? 'дочь ' : 'сын ') + (who || '(имя неизвестно)'));
+  }
+  const wed = people(p.spouses).find(q => q.direct);
+  return wed ? join(wed, (p.sex === 'f' ? 'жена ' : 'муж ') + first(p)) : null;
+}
+
+/* ---------- содержание карточки: одно и то же в списке и в панели ---------- */
+const btn = (text, cls, fn) => h('button', { type: 'button', cls, onclick: fn }, text);
+const part = (name, n, ...kids) => h('details', { cls: 'part' }, h('summary', null, name, n > 0 && h('i', null, n)), kids);
+const dots = a => h('ul', { cls: 'dots' }, a.map(t => h('li', null, t)));
+const join = ps => ps.flatMap((q, i) => [i ? ', ' : '', h('a', { href: '#person=' + q.id, onclick: e => { e.preventDefault(); go(q.id); } }, title(q))]);
+function lazyImg(name, alt) {
+  const { e, ready } = img(name, alt); ready.catch(() => {}); return e;
+}
+function body(p, inSheet) {
+  const box = h('div', { cls: 'rb' }), dl = h('dl'), row = (t, ...v) => v.flat(9).filter(Boolean).length && dl.append(h('dt', null, t), add(h('dd'), v));
+  if (p.portrait) {
+    const at = p.media.findIndex(m => m.file === p.portrait), pic = lazyImg(p.portrait, 'Портрет: ' + title(p));
+    box.append(at < 0 ? h('div', { cls: 'face' }, pic) : h('button', { type: 'button', cls: 'face', 'aria-label': 'Открыть фото', onclick: () => openShot(p.id, at) }, pic));
+  }
+  const way = chain(p);
+  if (way) box.append(h('p', { cls: 'chain' }, h('span', null, 'Как связаны'), way));
+  const f = p.sex === 'f', par = people([p.father, p.mother]).filter(q => q.status !== 'unknown');
+  row(f ? 'Родилась' : 'Родился', p.born && nice(p.born));
+  row(p.died && /пропал/i.test(p.died) ? 'Судьба' : f ? 'Умерла' : 'Умер', p.died && nice(p.died));
+  row(p.places.length > 1 ? 'Места' : 'Место', p.places.join('; '));
+  row('Девичья фамилия', p.maiden);
+  row('Другие имена', p.aka.join(', '));
+  row(par.length > 1 ? 'Родители' : par[0]?.sex === 'f' ? 'Мать' : 'Отец', join(par));
+  const known = people(p.spouses).filter(q => q.status !== 'unknown');
+  row(f ? 'Муж' : 'Жена', join(known));
+  const sib = siblings(p), kids = people(p.children);
+  row('Братья и сёстры', join(sib));
+  row('Дети', join(kids));
+  if (dl.children.length) box.append(dl);
+  if (p.story.length) box.append(h('div', { cls: 'part txt' }, h('h4', null, 'Что нашли'), p.story.map(t => h('p', null, t))));
+  if (p.known.length) box.append(part('Чем подтверждено', p.known.length, h('ul', { cls: 'facts' }, p.known.map(k => h('li', null, k.t, h('small', null, h('span', { cls: 'tag ' + k.s }, short[k.s]), ' · ' + k.src))))));
+  if (p.media.length) {
+    const d = part('Документы и фото', p.media.length), fill = () => {
+      if (d.dataset.full) return; d.dataset.full = 1;
+      p.media.forEach((m, i) => d.append(h('button', { type: 'button', cls: 'file', onclick: () => openShot(p.id, i) },
+        h('span', { cls: 'th' }, lazyImg(m.file, '')), h('span', { cls: 'cp' }, m.conf === 'hypothesis' && h('em', null, 'Предположение. '), m.cap))));
+    };
+    d.addEventListener('toggle', () => d.open && fill());
+    if (inSheet) { d.open = true; fill(); }
+    box.append(d);
+  }
+  if (p.links.length) box.append(part('Ссылки на источники', p.links.length, h('ul', { cls: 'dots' }, p.links.map(l => h('li', null, webLink(l.u) ? h('a', { href: webLink(l.u), target: '_blank', rel: 'noopener noreferrer' }, l.t) : l.t)))));
+  if (p.can_find.length) box.append(part('Что ещё можно найти', 0, dots(p.can_find)));
+  if (p.unlikely.length) box.append(part('Чего, скорее всего, не найти', 0, dots(p.unlikely)));
+  return box;
+}
+
+/* ---------- древо: ряд = поколение, родители под детьми. Не помещается ряд, ветви делятся на части ---------- */
+const GEN = [null, ['родители'], ['бабушки', 'и дедушки'], ['прадеды', 'и прабабушки'], ['прапрадеды', 'и прапрабабушки'], ['6-е поколение'], ['7-е поколение'], ['8-е поколение'], ['9-е поколение'], ['10-е поколение']];
+let wrap, pic, drawn = 0, nodes = new Map();
+const parents = p => people([p.father, p.mother]);
+const hue = p => p.tree[0] ? clanOf(p).color : '#b3a893';
+function rows(p, stop) {
+  const out = [];
+  (function walk(q, k) { (out[k] ||= []).push(q); if (!stop?.has(q)) parents(q).forEach(z => walk(z, k + 1)); })(p, 0);
   return out;
 }
-
-/* ---------- масштаб и перетаскивание (древо и просмотр снимка) ---------- */
-function zoomer(stage, content, min, max, wheelZoom) {
-  const sizer = h('div', { cls: 'sizer' }, content);
-  stage.append(sizer);
-  const z = { s: 1, W: 1, H: 1, min, max };
-  const flow = () => stage.classList.contains('flow');
-  z.apply = () => {
-    sizer.style.width = z.W * z.s + 'px'; sizer.style.height = z.H * z.s + 'px';
-    content.style.width = z.W + 'px'; content.style.height = z.H + 'px';
-    content.style.transform = `scale(${z.s})`;
+const widest = r => Math.max(...r.map(x => x.length));
+/* место каждого: ближе к ребёнку и к родителям, порядок ветвей не меняется */
+function place(R, W, bw, near, far, kid) {
+  const X = new Map(), at = q => X.get(q);
+  const S = R.map(r => { const s = [0]; for (let a = 1; a < r.length; a++) s[a] = s[a - 1] + bw + (kid.get(r[a]) === kid.get(r[a - 1]) ? near : far); return s; });
+  R.forEach((r, k) => r.forEach((q, a) => X.set(q, (W - S[k].at(-1)) / 2 + S[k][a])));
+  const fit = (k, want) => {
+    const r = R[k], s = S[k], b = [];
+    want.forEach((w, a) => {
+      b.push({ v: w - s[a], n: 1 });
+      while (b.length > 1 && b.at(-2).v > b.at(-1).v) { const y = b.pop(), x = b.pop(); b.push({ v: (x.v * x.n + y.v * y.n) / (x.n + y.n), n: x.n + y.n }); }
+    });
+    let a = 0;
+    for (const z of b) for (let c = 0; c < z.n; c++, a++) X.set(r[a], Math.min(Math.max(z.v, bw / 2), W - bw / 2 - s.at(-1)) + s[a]);
   };
-  const pan = (dx, dy) => { stage.scrollLeft += dx; if (flow()) scrollBy({ top: dy, behavior: 'instant' }); else stage.scrollTop += dy; };
-  z.to = (s, cx, cy) => {
-    const r = stage.getBoundingClientRect();
-    cx ??= r.left + r.width / 2; cy ??= flow() ? innerHeight / 2 : r.top + r.height / 2;
-    const a = content.getBoundingClientRect(), px = (cx - a.left) / z.s, py = (cy - a.top) / z.s;
-    z.s = Math.min(z.max, Math.max(z.min, s)); z.apply();
-    const b = content.getBoundingClientRect();
-    pan(b.left + px * z.s - cx, b.top + py * z.s - cy);
-  };
-  z.fitScale = () => Math.min(stage.clientWidth / z.W, (flow() ? innerHeight * .8 : stage.clientHeight) / z.H);
-  z.fit = () => { z.min = Math.min(min, 1, z.fitScale()); z.s = Math.min(1, z.fitScale()); z.apply(); stage.scrollTo(0, 0); };
-  z.look = (x, y) => { stage.scrollLeft = x * z.s - stage.clientWidth / 2; if (!flow()) stage.scrollTop = y * z.s - stage.clientHeight / 2; };
-
-  stage.addEventListener('wheel', e => {
-    if (e.ctrlKey || e.metaKey || wheelZoom) {
-      e.preventDefault();
-      const d = Math.max(-25, Math.min(25, e.deltaY * (e.deltaMode ? 12 : 1)));
-      z.to(z.s * Math.exp(-d * .01), e.clientX, e.clientY);
-    } else if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); stage.scrollLeft += e.deltaX; }
-  }, { passive: false });
-  let g0;                                       // щипок на трекпаде в Safari
-  stage.addEventListener('gesturestart', e => { e.preventDefault(); g0 = z.s; });
-  stage.addEventListener('gesturechange', e => { e.preventDefault(); if (!navigator.maxTouchPoints) z.to(g0 * e.scale, e.clientX, e.clientY); });
-
-  let d = null, moved = false;
-  stage.addEventListener('pointerdown', e => {
-    moved = false;
-    if (e.pointerType === 'mouse' && e.button === 0) d = { x: e.clientX, y: e.clientY };
+  for (let it = 0; it < 200; it++) for (let m = 0; m < R.length; m++) {
+    const k = it % 2 ? R.length - 1 - m : m, up = new Set(R[k + 1]);
+    fit(k, R[k].map(q => {
+      const w = [], c = kid.get(q), ps = parents(q).filter(z => up.has(z));
+      if (k) { const both = parents(c); w.push(both.length > 1 ? at(c) + (both[0] === q ? -1 : 1) * (bw + near) / 2 : at(c)); }
+      if (ps.length) w.push(ps.reduce((s, z) => s + at(z), 0) / ps.length);
+      return w.length ? w.reduce((s, z) => s + z, 0) / w.length : at(q);
+    }));
+  }
+  return X;
+}
+function boxOf(p, x, y, bw, bh, fs, again) {
+  const g = svg('g', { class: 'pers ' + p.status, role: 'button', tabindex: 0, transform: `translate(${x - bw / 2} ${y})`,
+    'aria-label': [treeName(p), years(p), short[p.status]].filter(Boolean).join(', ') + '. Открыть подробности' });
+  g.append(svg('rect', { class: 'box', width: bw, height: bh, rx: 7 }));
+  const lost = p.status === 'unknown', me = p.id === A.root;
+  const L = lost ? [['sn', 'имя ?'], ['nm', p.tree[2]]] : [['sn' + (p.tree[0] ? '' : ' unk'), p.tree[0] || 'фамилия ?'], ['nm', p.tree[1]], ['nm', p.tree[2]], !me && ['dt', years(p, true) || 'годы ?']].filter(t => t && t[1]);
+  const lh = fs * 1.28, y0 = (bh - L.length * lh) / 2 + fs * .98;
+  pic.append(g);
+  L.forEach(([c, t], k) => {
+    const e = svg('text', { class: c, x: bw / 2, y: y0 + k * lh, 'text-anchor': 'middle' });
+    e.textContent = t; e.style.fontSize = (c === 'dt' ? fs - 1.2 : fs) + 'px';
+    if (!k && !lost && p.tree[0]) e.style.fill = hue(p);
+    g.append(e);
+    if (e.getComputedTextLength() > bw - 6) { e.setAttribute('textLength', bw - 6); e.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
   });
-  stage.addEventListener('pointermove', e => {
-    if (!d) return;
-    if (!moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return;
-    if (!moved) { moved = true; stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); }
-    pan(d.x - e.clientX, d.y - e.clientY);
-    d = { x: e.clientX, y: e.clientY };
+  g.addEventListener('click', () => shown === p.id ? closeSheet() : go(p.id, g));
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(p.id, g); } });
+  if (!again) nodes.set(p.id, g);
+}
+function draw(force) {
+  const W0 = Math.floor(wrap.clientWidth);
+  if (!W0 || (W0 === drawn && force !== true)) return;
+  drawn = W0; pic.replaceChildren(); nodes = new Map();
+  const gut = W0 >= 900 ? 112 : 0, W = W0 - gut, small = W < 640, near = small ? 4 : 8, far = small ? 8 : 16, min = small ? 72 : 96;
+  const cap = Math.max(4, Math.floor((W + near) / (min + near))), bands = [];
+  pic.setAttribute('width', W0);
+  /* две половины; если ряд не помещается, половина делится на ветви */
+  for (const half of parents(byId.get(A.root))) {
+    const cuts = [], stop = new Set();
+    (function split(p) { if (widest(rows(p)) <= cap) { cuts.push(p); stop.add(p); } else parents(p).forEach(split); })(half);
+    if (cuts[0] === half) bands.push([half, null]);
+    else bands.push([half, stop], ...cuts.filter(p => parents(p).length).map(p => [p, null]));
+  }
+  const text = (c, x, y, t) => { const e = svg('text', { class: c, x, y }); e.textContent = t; pic.append(e); };
+  let y = 0;
+  bands.forEach(([top, st], bi) => {
+    const R = rows(top, st), kid = new Map();
+    R.forEach(r => r.forEach(q => st?.has(q) || parents(q).forEach(z => kid.set(z, q))));
+    const room = r => { let s = 0; for (let a = 1; a < r.length; a++) s += kid.get(r[a]) === kid.get(r[a - 1]) ? near : far; return (W - s) / r.length; };
+    const bw = Math.min(small ? 104 : 148, Math.floor(Math.min(...R.map(room)))), fs = bw < 84 ? 11.2 : bw < 112 ? 12.4 : 13.2, bh = Math.round(fs * 1.28 * 4 + 12), step = bh + (small ? 44 : 50);
+    const X = place(R, W, bw, near, far, kid), Y = new Map();
+    const xs = [...X.values()], mid = (W - Math.min(...xs) - Math.max(...xs)) / 2;   // половину целиком ставим по центру
+    for (const [q, x] of X) X.set(q, x + gut + mid);
+    {
+      if (bi) { y += small ? 30 : 44; pic.append(svg('path', { class: 'rule', d: `M0 ${y}H${W0}` })); y += small ? 28 : 34; }
+      const side = A.lines.find(l => l.root === top.id);
+      text('band', 0, y, side ? side.name : `${top.tree[1]}${top.tree[0] ? ' ' + top.tree[0] : ''}: предки`);
+      y += small ? 26 : 16;
+    }
+    const labels = [];
+    R.forEach((r, k) => {
+      r.forEach(q => Y.set(q, y));
+      const l = GEN[r[0].gen];
+      if (l && k) labels.push([l, y]);
+      y += step;
+    });
+    y -= step - bh;
+    R.forEach(r => r.forEach(q => {
+      if (st?.has(q)) return;
+      const ps = parents(q), a = X.get(q), y1 = Y.get(q) + bh;
+      ps.forEach(z => {
+        const c = X.get(z), y2 = Y.get(z), d = y2 - y1, e = svg('path', { class: 'edge', d: `M${a} ${y1}C${a} ${y1 + d * .62} ${c} ${y1 + d * .38} ${c} ${y2}` });
+        e.style.stroke = hue(z); pic.append(e);
+      });
+      if (ps.length > 1) pic.append(svg('path', { class: 'pair', d: `M${X.get(ps[0]) + bw / 2} ${Y.get(ps[0]) + bh / 2}H${X.get(ps[1]) - bw / 2}` }));
+    }));
+    labels.forEach(([l, ly]) => gut ? l.forEach((s, n) => text('gen', 0, ly + bh / 2 + 5 + (n - (l.length - 1) / 2) * 17, s)) : text('gen', 0, ly - 9, l.join(' ')));
+    R.forEach(r => r.forEach(q => boxOf(q, X.get(q), Y.get(q), bw, bh, fs, st?.has(q) && parents(q).length)));
   });
-  const end = () => { d = null; stage.classList.remove('drag'); };
-  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
-  stage.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-
-  let p = null;
-  const two = e => {
-    const [a, b] = e.touches;
-    return { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 };
-  };
-  stage.addEventListener('touchstart', e => { if (e.touches.length === 2) { e.preventDefault(); p = { ...two(e), s: z.s }; } }, { passive: false });
-  stage.addEventListener('touchmove', e => {
-    if (!p || e.touches.length !== 2) return;
-    e.preventDefault();
-    const t = two(e);
-    pan(p.x - t.x, p.y - t.y);
-    z.to(p.s * t.d / p.d, t.x, t.y);
-    p.x = t.x; p.y = t.y;
-  }, { passive: false });
-  stage.addEventListener('touchend', e => { if (e.touches.length < 2) p = null; });
-  return z;
+  pic.setAttribute('viewBox', `0 -22 ${W0} ${y + 26}`); pic.setAttribute('height', y + 26);
+  if (shown) nodes.get(shown)?.classList.add('on');
 }
 
-/* ---------- древо ---------- */
-const NW = 276, NH = 108, GX = 50, GY = 16, PAD = 28;
-const GEN = ['', 'Родители', 'Дедушки и бабушки', 'Прадеды', 'Прапрадеды', '3 раза «пра»', '4 раза «пра»', '5 раз «пра»', '6 раз «пра»'];
-let stage, canvas, tree, nodes, edges, narrow, treeH;
-
-function pedigree(id, gen, seen) {
-  const p = byId.get(id);
-  if (!p || !p.direct || seen.has(id)) return null;
-  const s = new Set(seen).add(id);
-  return { p, gen, up: [p.father, p.mother].filter(Boolean).map(i => pedigree(i, gen + 1, s)).filter(Boolean) };
-}
-/* широкая раскладка: ветви сдвигаются вплотную, насколько позволяет каждый столбец */
-function wide(n) {
-  const kids = n.up.map(wide);
-  if (!kids.length) { n.y = 0; return [[0, 0]]; }
-  let c = kids[0];
-  for (let i = 1; i < kids.length; i++) {
-    let d = 0;
-    kids[i].forEach(([lo], j) => { if (c[j]) d = Math.max(d, c[j][1] - lo + NH + GY); });
-    d += c.length > 1 && kids[i].length > 1 ? 8 : 0;
-    shift(n.up[i], d);
-    kids[i].forEach(([lo, hi], j) => { c[j] = c[j] ? [Math.min(c[j][0], lo + d), hi + d] : [lo + d, hi + d]; });
-  }
-  n.y = (n.up[0].y + n.up[n.up.length - 1].y) / 2;
-  return [[n.y, n.y], ...c];
-}
-function shift(n, d) { n.y += d; n.up.forEach(u => shift(u, d)); }
-function flat(n, out = []) { out.push(n); n.up.forEach(u => flat(u, out)); return out; }
-
-function drawTree(keep) {
-  const t = pedigree(A.root, 0, new Set()), all = flat(t);
-  narrow = innerWidth < 700;
-  stage.classList.toggle('flow', narrow || matchMedia('(pointer:coarse)').matches);
-  canvas.replaceChildren();
-  nodes = new Map(); edges = [];
-  const lines = svg('svg', { 'aria-hidden': 'true' });
-  let w = NW, step;
-  canvas.append(lines);
-  if (narrow) {                                 // телефон: столбик с отступом по поколениям
-    const deep = Math.max(...all.map(n => n.gen));
-    step = 14;
-    w = Math.max(230, stage.clientWidth - 24 - step * deep);
-    all.forEach((n, i) => { n.x = 12 + n.gen * step; n.y = 14 + i * (NH + 12); });
-  } else {
-    wide(t);
-    const top = Math.min(...all.map(n => n.y));
-    all.forEach(n => { n.x = PAD + n.gen * (NW + GX); n.y += 52 - top; });
-    for (let g = 1; g <= Math.max(...all.map(n => n.gen)); g++) {
-      const e = h('div', { cls: 'gen' }, GEN[g] || '');
-      e.style.left = PAD + g * (NW + GX) + 'px';
-      canvas.append(e);
-    }
-  }
-  for (const n of all) {
-    const p = n.p, b = h('button', { type: 'button', cls: 'node ' + p.status, 'data-id': p.id, 'aria-haspopup': 'dialog', onclick: () => go(p.id) },
-      (p.portrait || p.id !== A.root) && portrait(p), h('span', { cls: 'txt' }, h('span', { cls: 'nm' }, p.name),
-        p.id !== A.root && h('span', { cls: 'sub' }, p.role.replace(/^(вероятно|предположительно),?\s+/i, '').replace(/^./, c => c.toUpperCase()).split(',')[0]), h('span', { cls: 'sub' }, years(p)), p.id !== A.root && status(p.status)));
-    Object.assign(b.style, { left: n.x + 'px', top: n.y + 'px', width: w + 'px', height: NH + 'px' });
-    canvas.append(b);
-    if (!nodes.has(p.id)) nodes.set(p.id, { b, n });
-    for (const u of n.up) {
-      const cy = n.y + NH / 2, uy = u.y + NH / 2, mx = n.x + NW + GX / 2;
-      const l = svg('path', { d: narrow ? `M${n.x + step / 2} ${n.y + NH}V${uy}H${u.x}` : `M${n.x + NW} ${cy}H${mx}V${uy}H${u.x}` });
-      if (u.p.status === 'likely' || u.p.status === 'unknown') l.classList.add('dash');
-      edges.push([n.p.id, u.p.id, l]); lines.append(l);
-    }
-  }
-  tree.W = narrow ? stage.clientWidth : Math.max(...all.map(n => n.x)) + NW + PAD;
-  tree.H = Math.max(...all.map(n => n.y)) + NH + 24;
-  lines.setAttribute('width', tree.W); lines.setAttribute('height', tree.H);
-  tree.min = Math.min(.25, tree.fitScale());
-  if (!keep) tree.s = narrow ? 1 : Math.max(.85, Math.min(1, tree.fitScale()));
-  tree.apply();
-  if (!keep) tree.look(0, t.y + NH / 2);
-  light();
-}
-function arrows(e) {
-  const id = e.target.closest?.('.node')?.dataset.id;
-  if (!id || e.ctrlKey || e.metaKey || e.altKey) return;
-  const { n } = nodes.get(id), list = [...nodes.values()];
-  let to;
-  if (narrow && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) to = list[list.findIndex(v => v.n === n) + (e.key === 'ArrowDown' ? 1 : -1)];
-  else if (e.key === 'ArrowRight') to = n.up[0] && nodes.get(n.up[0].p.id);
-  else if (e.key === 'ArrowLeft') to = list.find(v => v.n.up.includes(n));
-  else if (e.key === 'ArrowDown') to = list.filter(v => v.n.gen === n.gen && v.n.y > n.y).sort((a, b) => a.n.y - b.n.y)[0];
-  else if (e.key === 'ArrowUp') to = list.filter(v => v.n.gen === n.gen && v.n.y < n.y).sort((a, b) => b.n.y - a.n.y)[0];
-  else return;
-  e.preventDefault();
-  to?.b.focus();
-}
-
-/* ---------- фильтр и карточки ---------- */
-let line = null, clan = null, query = '';
-let linesBox, clansBox, countBox, listBox, litBox, search;
-const inScope = p => !line || (clan ? p.clan === clan : line.clans.some(c => c.id === p.clan));
-const words = p => norm([p.name, p.maiden, ...(p.aka || [])].filter(Boolean).join(' '));
-const found = p => { const w = words(p); return norm(query).split(/\s+/).every(t => w.includes(t)); };
-const scopeName = () => clan ? line.clans.find(c => c.id === clan).name : line ? line.name : '';
-
-function light() {
-  canvas.classList.toggle('filtered', !!line);
-  const on = new Set();
-  if (line) for (const [id, v] of nodes) if (inScope(v.n.p)) on.add(id);
-  for (const [id, v] of nodes) v.b.classList.toggle('on', on.has(id));
-  const path = new Set(on);                     // путь от владельца к ветви
-  for (let grew = true; grew;) { grew = false; for (const [a, b] of edges) if (path.has(b) && !path.has(a)) { path.add(a); grew = true; } }
-  for (const [, b, l] of edges) { l.classList.toggle('on', path.has(b)); if (path.has(b)) l.parentNode.append(l); }
-  litBox.hidden = !line;
-  if (line) litBox.replaceChildren(h('span', null, 'Подсвечено: ', h('b', null, scopeName())),
-    h('button', { type: 'button', cls: 'plain act', onclick: () => pick(null, null) }, 'Снять'));
-  return on;
-}
-function pick(l, c) {
-  line = l; clan = c;
-  const on = [...light()].map(id => nodes.get(id).n);
-  if (on.length && !narrow) {
-    const x = Math.min(...on.map(n => n.x)), y = on.reduce((s, n) => s + n.y, 0) / on.length;
-    tree.look(x + stage.clientWidth / 2 / tree.s - PAD, y + NH / 2);
-  }
-  filters(); cards();
-}
-function toggle(label, note, pressed, act, k) {
-  return h('button', { type: 'button', 'aria-pressed': String(pressed), 'data-k': k, onclick: act }, h('b', null, label), note && [' ', h('span', null, note)]);
-}
-const count = f => A.people.filter(f).length;
-function filters() {
-  const had = document.activeElement?.dataset?.k;
-  linesBox.replaceChildren(toggle('Все', countPeople(A.people.length), !line, () => pick(null, null), 'all'),
-    ...A.lines.map(l => toggle(l.name, `${l.who} · ${count(p => l.clans.some(c => c.id === p.clan))}`, line === l, () => pick(l, null), 'l-' + l.id)));
-  clansBox.hidden = !line || line.clans.length < 2;
-  clansBox.replaceChildren(...(clansBox.hidden ? [] : [toggle('Вся линия', '', !clan, () => pick(line, null), 'whole'),
-    ...line.clans.map(c => toggle(c.name, count(p => p.clan === c.id), clan === c.id, () => pick(line, c.id), 'c-' + c.id))]));
-  if (had) document.querySelector(`[data-k="${CSS.escape(had)}"]`)?.focus();
-}
+/* ---------- список людей по семьям ---------- */
+let cards = new Map(), rod = '', cur, note, unroll, rodsTop, sheets = [], allq;
 function card(p) {
-  return h('li', null, h('button', { type: 'button', cls: 'card', 'data-id': p.id, 'aria-haspopup': 'dialog', onclick: () => go(p.id) },
-    portrait(p), h('span', { cls: 'txt' }, h('span', { cls: 'nm' }, p.name), h('span', { cls: 'role' }, p.id === A.root ? '' : p.role), h('span', { cls: 'yrs' }, years(p)),
-      h('span', { cls: 'short' }, p.short), h('span', { cls: 'tags' }, p.id !== A.root && status(p.status), p.id !== A.root && h('span', { cls: 'kin' }, p.direct ? 'Прямой предок' : 'Не прямая линия')))));
+  const d = h('details', { cls: 'row' }, h('summary', null, h('b', null, title(p)), h('span', { cls: 'rel' }, p.id === A.root ? 'от вас считается родство' : p.role), h('span', { cls: 'yr' }, p.id === A.root ? '' : years(p) || 'годы неизвестны'), h('span', { cls: 'tag ' + p.status }, short[p.status])));
+  const fill = () => {
+    if (d.dataset.full) return; d.dataset.full = 1;
+    const b = body(p); if (inTree(p)) b.append(h('div', { cls: 'btns' }, btn('Показать на древе', 'btn', () => { back = p.id; go(p.id); }))); d.append(b);
+  };
+  d.addEventListener('toggle', () => d.open && fill()); d.fill = fill;
+  const c = h('div', { cls: 'card' }, d); cards.set(p.id, c); return c;
 }
-function cards() {
-  const scope = A.people.filter(inScope), list = scope.filter(found);
-  countBox.textContent = query.trim() ? `Найдено: ${list.length} из ${scope.length}` : countPeople(list.length);
-  const out = [];
-  for (const l of A.lines) for (const c of l.clans) {
-    const g = list.filter(p => p.clan === c.id);
-    if (!g.length) continue;
-    g.sort((a, b) => b.direct - a.direct || (a.gen ?? 99) - (b.gen ?? 99) || a.name.localeCompare(b.name, 'ru'));
-    out.push(h('section', { cls: 'clan' }, h('h3', null, c.name, h('span', null, countPeople(g.length))), h('ul', { cls: 'grid' }, g.map(card))));
+function qlist(a) { return h('ol', { cls: 'qs' }, a.map(([q, c]) => h('li', null, h('p', { cls: 'q' }, q), h('p', { cls: 'ctx' }, c)))); }
+const qtext = a => a.map(([q, c], i) => `${i + 1}. ${q}\n${c}`).join('\n\n');
+function copier(label, text) {
+  return btn(label, 'btn', async e => {
+    const b = e.currentTarget; let ok = true;
+    try { await navigator.clipboard.writeText(text); } catch {
+      const t = h('textarea'); t.value = text; document.body.append(t); t.select();
+      try { ok = document.execCommand('copy'); } catch { ok = false; } t.remove();
+    }
+    b.textContent = ok ? 'Скопировано' : 'Не получилось скопировать'; setTimeout(() => { b.textContent = label; }, 2500);
+  });
+}
+function familySheet(c, side) {
+  const own = A.people.filter(p => p.clan === c.id && !HOME().includes(p));
+  const line = own.filter(p => p.direct).sort((a, b) => a.gen - b.gen), kin = own.filter(p => !p.direct);
+  const q = h('details', { cls: 'fq' }, h('summary', null, 'Вопросы о семье: ' + c.name, h('i', null, c.questions.length)),
+    h('div', { cls: 'fq-in' }, h('p', { cls: 'muted' }, 'Самые полезные стоят первыми.'), copier('Скопировать вопросы', qtext(c.questions)), qlist(c.questions)));
+  const e = h('div', { cls: 'line', id: 'f-' + c.id }, h('h3', null, c.name), h('p', { cls: 'how' }, c.how),
+    part('История семьи', 0, h('div', { cls: 'story' }, c.story.map(t => h('p', null, t)))),
+    h('div', { cls: 'people' }, line.map(card)),
+    kin.length > 0 && [h('p', { cls: 'grp' }, 'Братья, сёстры и другая родня'), h('div', { cls: 'people' }, kin.map(card))], q);
+  sheets.push({ e, q, clan: c.id, side, also: A.people.filter(p => p.clan !== c.id && clansOf(p).has(c.id)) });
+  return e;
+}
+function pickRod(r, scroll) {
+  rod = r;
+  app.querySelectorAll('.rod').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r === r)));
+  let n = 0, mine = null;
+  for (const s of sheets) {
+    const on = !r || r === '@' + s.side || r === s.clan || (r[0] === '@' && s.clan === 'home');
+    s.e.hidden = !on; s.e.querySelector('.also')?.remove();
+    if (on) n += s.e.querySelectorAll('.card').length;
+    if (s.q) s.q.open = r === s.clan;
+    if (s.clan === r) {
+      mine = s;
+      if (s.also.length) s.q.before(h('p', { cls: 'also part' }, 'В эту семью вошли: ', join(s.also), '.'));
+    }
   }
-  if (!out.length) {
-    const more = line ? A.people.filter(found).length : 0;
-    out.push(h('div', { cls: 'none' }, h('p', null, 'Никого с таким именем не нашлось.'),
-      more ? h('button', { type: 'button', cls: 'plain', onclick: () => pick(null, null) }, `Искать во всех родах (${more})`)
-        : h('button', { type: 'button', cls: 'plain', onclick: () => { search.value = query = ''; cards(); search.focus(); } }, 'Очистить поиск')));
-  }
-  listBox.replaceChildren(...out);
+  allq.hidden = !!r; cur.hidden = !r;
+  const b = [...app.querySelectorAll('.rod')].find(x => x.dataset.r === r);
+  cur.querySelector('b').textContent = b.querySelector('b').textContent; cur.querySelector('span').textContent = b.querySelector('span').textContent;
+  unroll.textContent = 'Раскрыть всех';
+  note.replaceChildren(r ? countPeople(n) + '. ' : 'Выберите семью, чтобы увидеть её людей и вопросы к родным.');
+  if (mine) note.append(btn('К вопросам о семье', 'lk', () => mine.q.scrollIntoView({ block: 'start' })));
+  if (scroll) rodsTop.scrollIntoView({ block: 'start' });
+}
+function rodBtn(r, name, who, n, cls) {
+  return h('button', { type: 'button', cls: 'rod ' + (cls || ''), 'aria-pressed': 'false', 'data-r': r, onclick: () => pickRod(r, !!r) }, h('b', null, name), h('span', null, who), h('i', null, n));
+}
+/* уголки мини-древа рисуем по месту: строки бывают в одну и в две линии */
+function elbows() {
+  app.querySelectorAll('.fams ul').forEach(ul => {
+    ul.querySelectorAll('.el').forEach(e => e.remove());
+    const li = [...ul.children];
+    li.forEach((e, i) => {
+      const lv = +e.dataset.l; let from = i - 1;
+      while (from >= 0 && +li[from].dataset.l > lv) from--;
+      const mid = x => x.offsetTop + x.offsetHeight / 2, start = from < 0 ? ul.offsetTop : +li[from].dataset.l === lv ? mid(li[from]) : li[from].offsetTop + li[from].offsetHeight - 8;
+      const k = h('span', { cls: 'el', 'aria-hidden': 'true' }); k.style.left = .45 + lv * 1.4 + 'rem'; k.style.top = start - e.offsetTop + 'px'; k.style.height = mid(e) - start + 'px'; e.prepend(k);
+    });
+  });
 }
 
 /* ---------- страница ---------- */
-let fitBtn;
-function wholeTree(b) {
-  if (b.textContent === 'Показать целиком') { tree.fit(); b.textContent = 'Обычный размер'; }
-  else { b.textContent = 'Показать целиком'; drawTree(); }
-}
 function page() {
-  canvas = h('div', { cls: 'canvas' });
-  stage = h('div', { cls: 'stage', role: 'group', 'aria-label': 'Древо прямых предков', onkeydown: arrows });
-  litBox = h('div', { cls: 'lit', role: 'status' });
-  linesBox = h('div', { cls: 'lines', role: 'group', 'aria-label': 'Линии' });
-  clansBox = h('div', { cls: 'clans', role: 'group', 'aria-label': 'Роды' });
-  countBox = h('span', { cls: 'count', role: 'status' });
-  listBox = h('div');
-  search = h('input', { type: 'search', id: 'q', autocomplete: 'off', oninput: () => { query = search.value; cards(); } });
-  const zoom = k => { tree.to(tree.s * k); fitBtn.textContent = 'Показать целиком'; };
+  const B = A.book, n = A.people.length, gens = Math.max(...A.people.map(p => p.gen || 0)) + 1;
+  const early = A.people.filter(p => p.born).map(p => [+(p.born.match(/\d{4}/) || [9999])[0], p]).sort((a, b) => a[0] - b[0])[0];
+  wrap = h('div', { cls: 'treewrap' }); pic = svg('svg', { role: 'group', 'aria-label': 'Древо предков' }); wrap.append(pic);
+  const input = h('input', { type: 'search', id: 'find', autocomplete: 'off', placeholder: 'Имя или фамилия' }), found = h('div', { cls: 'found', role: 'status' });
+  const toList = h('p', { cls: 'jump' }, btn('Перейти к списку людей по семьям', 'lk', () => $('lyudi').scrollIntoView({ block: 'start' })));
+  const count = f => A.people.filter(f).length;
+  const home = h('div', { cls: 'line' }, h('h3', null, 'Вы и ваши родители'), h('p', { cls: 'how' }, 'Отсюда считается родство: у каждого в списке написано, кем он вам приходится.'), h('div', { cls: 'people' }, HOME().map(card)));
+  sheets = [{ e: home, clan: 'home', also: [] }];
+  const list = h('div', null, home, A.lines.flatMap(l => l.clans.map(c => familySheet(c, l.id))));
+  const every = [...clans().map(c => c.name.toUpperCase() + '\n\n' + qtext(c.questions)), 'ОБО ВСЕХ СЕМЬЯХ\n\n' + qtext(B.questions)].join('\n\n\n');
+  allq = h('div', { cls: 'line' }, h('h3', null, 'Вопросы обо всех семьях'), h('div', { cls: 'btns' }, copier('Скопировать вопросы по всем семьям', every)), qlist(B.questions));
+  cur = h('div', { cls: 'cur', hidden: true }, h('p', null, h('b'), ' ', h('span')), btn('Выбрать другую семью', 'btn', () => app.querySelector('.rods').scrollIntoView({ block: 'start' })));
+  note = h('p', { cls: 'muted', 'aria-live': 'polite' }); rodsTop = h('div');
+  unroll = btn('Раскрыть всех', 'lk', () => {
+    const r = [...list.querySelectorAll('.line:not([hidden]) .row')], o = r.some(x => !x.open);
+    r.forEach(x => { x.open = o; }); unroll.textContent = o ? 'Свернуть всех' : 'Раскрыть всех';
+  });
   app.replaceChildren(
-    h('header', { cls: 'top' }, h('h1', null, 'Семейный архив'), h('a', { href: '#people', onclick: e => { e.preventDefault(); $('people').scrollIntoView(); search.focus({ preventScroll: true }); } }, 'К карточкам'),
-      h('button', { type: 'button', onclick: logout }, 'Выйти')),
-    h('main', null,
-      h('section', { 'aria-label': 'Древо', id: 'tree' },
-        h('div', { cls: 'bar' }, h('div', { cls: 'legend', 'aria-label': 'Откуда известно', role: 'group' }, Object.keys(STATUS).map(status)),
-          h('div', { cls: 'tools' },
-            h('button', { type: 'button', cls: 'btn sq', 'aria-label': 'Уменьшить', onclick: () => zoom(1 / 1.25) }, '−'),
-            h('button', { type: 'button', cls: 'btn sq', 'aria-label': 'Увеличить', onclick: () => zoom(1.25) }, '+'),
-            h('button', { type: 'button', cls: 'btn', onclick: e => wholeTree(e.currentTarget) }, 'Показать целиком'))),
-        litBox, stage),
-      h('section', { cls: 'people', id: 'people' }, h('h2', null, 'Все родственники'), linesBox, clansBox,
-        h('div', { cls: 'find' }, h('label', { for: 'q' }, 'Поиск по имени'), search, countBox), listBox)));
-  tree = zoomer(stage, canvas, .25, 2.5);
-  fitBtn = app.querySelector('.tools .btn:not(.sq)');
+    h('header', { cls: 'top' }, h('h1', null, B.title), h('p', { cls: 'lead' }, B.lead),
+      h('p', { cls: 'sum' }, `В книге ${countPeople(n)} и ${plural(gens, 'поколение', 'поколения', 'поколений')}. Самый ранний год рождения ${year(early[1].born).replace('ок. ', 'около ')}: ${title(early[1])}${early[1].status === 'likely' ? ', вероятный предок' : ''}.`)),
+    h('section', null, h('h2', null, 'Древо'), h('p', { cls: 'hint' }, 'Нажмите на человека, чтобы прочитать о нём и увидеть документы.'),
+      h('p', null, 'Под каждым человеком его родители: слева отец, справа мать. Чем ниже, тем дальше в прошлое. У каждой фамилии свой цвет линии.'),
+      h('div', { cls: 'legend' }, [['doc', 'есть документ'], ['family', 'со слов семьи'], ['likely', 'вероятно, но не доказано'], ['unknown', 'пока неизвестно']].map(([k, t]) => h('span', { cls: 'key ' + k }, t))),
+      h('div', { cls: 'more' }, part('Как читать имена и годы', 0, B.names.map(t => h('p', null, t))), part('Где древо ещё не доказано', 0, h('ul', null, B.weak.map(t => h('li', null, t))))),
+      h('div', { cls: 'find' }, h('label', { for: 'find' }, 'Найти человека'), input, found), toList, wrap),
+    h('section', null, h('h2', { id: 'lyudi' }, 'Люди древа'), h('p', { cls: 'lead' }, 'Люди идут от ближних к дальним. Нажмите на строку, чтобы раскрыть подробности.'),
+      h('div', { cls: 'more' }, part('Что значат слова и сокращения', 0, h('p', null, B.words))),
+      h('div', { cls: 'rods', role: 'group', 'aria-label': 'Выбрать семью' }, rodBtn('', 'Все люди', 'по папе и по маме', n, 'all'),
+        h('div', { cls: 'fams' }, A.lines.map(l => h('div', null, rodBtn('@' + l.id, l.name, l.who, count(p => !HOME().includes(p) && sideOf(p) === l.id) + 3, 'side'),
+          h('ul', null, l.clans.map(c => h('li', { cls: 'l' + c.level, 'data-l': c.level }, rodBtn(c.id, c.name, c.who, count(p => p.clan === c.id && !HOME().includes(p)))))))))),
+      rodsTop, cur, h('div', { cls: 'bar' }, note, unroll), list, allq),
+    h('footer', { cls: 'foot' }, h('p', null, B.foot), btn('Выйти и забыть пароль на этом устройстве', 'lk', logout)));
   gate.hidden = true; app.hidden = false;
-  litBox.hidden = true;
-  drawTree(); filters(); cards();
-  let w = innerWidth, timer;
-  addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { if (innerWidth !== w) { w = innerWidth; fitBtn.textContent = 'Показать целиком'; drawTree(); } }, 150); });
-  addEventListener('beforeprint', () => { treeH = tree.s; tree.s = Math.min(1, 1000 / tree.W, 520 / tree.H); tree.apply(); canvas.style.transform = 'none'; canvas.style.zoom = tree.s; });
-  addEventListener('afterprint', () => { tree.s = treeH; canvas.style.zoom = ''; tree.apply(); });
+  document.title = B.title;
+  pickRod(''); draw(); elbows();
+  new ResizeObserver(() => { draw(); elbows(); }).observe(wrap);
+  document.fonts?.ready.then(() => draw(true));
+
+  const words = new Map(A.people.map(p => [p, norm([title(p), p.maiden, ...p.aka].filter(Boolean).join(' ')).split(/[^а-яіїєґa-z]+/)]));
+  const hits = () => { const q = norm(input.value).split(/[^а-яіїєґa-z]+/).filter(Boolean); return q.length ? A.people.filter(p => q.every(x => words.get(p).some(w => w.startsWith(x)))) : null; };
+  input.addEventListener('input', () => {
+    const a = hits(); found.replaceChildren();
+    if (a && !a.length) found.append(h('p', null, 'Никого не нашлось. Попробуйте только имя или только фамилию.'));
+    a?.forEach(p => found.append(h('button', { type: 'button', cls: 'btn', onclick: () => go(p.id) }, title(p), h('small', null, [years(p), p.role].filter(Boolean).join(', ')))));
+  });
+  input.addEventListener('keydown', e => { const a = e.key === 'Enter' && hits(); if (a?.length) { e.preventDefault(); go(a[0].id); } });
 }
 async function logout() {
   await dropKey();
@@ -652,148 +646,102 @@ async function logout() {
   location.reload();
 }
 
-/* ---------- адрес и кнопка «Назад» ---------- */
-const hashId = () => { try { const m = location.hash.match(/^#person=(.+)$/); return m && byId.has(decodeURIComponent(m[1])) ? decodeURIComponent(m[1]) : null; } catch { return null; } };
-const bare = () => location.pathname + location.search;
-const depth = () => history.state?.d || 0;
-let shown = null, shot = null;
-function go(id) {
-  if (hashId() === id && panel.open) return;
-  history.pushState({ d: depth() + 1 }, '', '#person=' + encodeURIComponent(id));
-  render();
+/* ---------- открыть человека: прямой предок в панели у древа, остальные в списке ---------- */
+/* запись истории одна на панель и одна на снимок, поэтому «Назад» на телефоне закрывает верхнее */
+let shown = null, shot = null, back = null, lastNode = null;
+const depth = () => history.state?.d || 0, bare = () => location.pathname + location.search;
+const inTree = p => p.direct && p.id !== A.root;
+function go(id, node) {
+  const p = byId.get(id);
+  if (!inTree(p)) { if (shown) { afterClose = () => inList(id); return closeSheet(); } return inList(id); }
+  if (node) back = null;
+  lastNode = id;
+  const s = { d: depth() || 1, p: id };
+  shown ? history.replaceState(s, '', '#person=' + id) : history.pushState(s, '', '#person=' + id);
+  route();
 }
-function leave() {
-  if (depth()) history.go(-depth());
-  else { history.replaceState(null, '', bare()); render(); }
+let afterClose = null;
+function closeSheet() { if (depth()) history.back(); else { history.replaceState(null, '', bare()); route(); } }
+function inList(id) {
+  const c = cards.get(id), s = sheets.find(x => x.e.contains(c));
+  if (s.e.hidden) pickRod('');
+  const d = c.querySelector('.row'); d.fill(); d.open = true;
+  c.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true });
+  c.classList.add('hit'); setTimeout(() => c.classList.remove('hit'), 2200);
 }
-function render() {
-  let id = hashId();
-  if (id && !depth()) {                         // пришли по прямой ссылке: «Назад» должно закрыть панель
-    const hash = location.hash;
-    history.replaceState(null, '', bare());
-    history.pushState({ d: 1 }, '', hash);
-  }
-  const ph = id ? history.state?.photo : null;
-  if (ph == null) hideShot();
-  if (id !== shown) {
-    shown = id;
-    if (id) details(byId.get(id));
-    else { panel.close(); panel.replaceChildren(); }
-  }
-  root.classList.toggle('locked', !!id);
-  if (ph != null && byId.get(id).media?.[ph]) showShot(byId.get(id), ph);
+function route() {
+  let id = null;
+  try { id = decodeURIComponent((location.hash.match(/^#person=(.+)$/) || [])[1] || ''); } catch {}
+  let p = byId.get(id);
+  if (p && !inTree(p)) { history.replaceState(null, '', bare()); inList(id); p = null; }
+  if (p && !depth()) { history.replaceState(null, '', bare()); history.pushState({ d: 1, p: id }, '', '#person=' + id); }
+  const v = p || history.state?.v ? history.state?.v : null;
+  if (!v) hideShot();
+  if (!p) { if (shown) hideSheet(); } else if (shown !== p.id) showSheet(p);
+  if (v) showShot(byId.get(v[0]), v[1]);
 }
-addEventListener('popstate', () => A && render());
-for (const d of [panel, viewer]) d.addEventListener('cancel', e => { e.preventDefault(); d === viewer ? history.back() : leave(); });
-panel.addEventListener('close', () => { if (shown && !panel.open) leave(); });
-viewer.addEventListener('close', () => { if (shot != null && !viewer.open) history.back(); });
-panel.addEventListener('click', e => { if (e.target === panel && e.clientX < panel.getBoundingClientRect().left) leave(); });
+function hideSheet() {
+  nodes.get(shown)?.classList.remove('on');
+  const was = shown; shown = null; sheet.hidden = true; sheet.replaceChildren(); document.body.classList.remove('opened');
+  if (afterClose) { const f = afterClose; afterClose = null; f(); }
+  else if (back) { const b = back; back = null; inList(b); }
+  else nodes.get(was)?.focus({ preventScroll: true });
+}
+function showSheet(p) {
+  nodes.get(shown)?.classList.remove('on'); shown = p.id;
+  const g = nodes.get(p.id); g.classList.add('on');
+  const kin = h('div', { cls: 'kin' }), up = parents(p), kid = A.people.filter(q => inTree(q) && (q.father === p.id || q.mother === p.id));
+  for (const [t, a] of [['Родители', up], ['Кому приходится ' + (p.sex === 'f' ? 'матерью' : 'отцом'), kid]])
+    if (a.length) kin.append(h('p', null, t), h('div', { cls: 'btns' }, a.map(q => btn(treeName(q), 'btn', () => go(q.id)))));
+  const c = clanOf(p), close = btn(back ? '← Вернуться в список' : 'Закрыть', 'btn', closeSheet);
+  sheet.replaceChildren(h('div', { cls: 'sheet-bar' }, h('span', null, 'На древе: ' + treeName(p)), close),
+    h('h2', null, title(p)), h('div', { cls: 'meta' }, h('span', null, p.id === A.root ? 'от вас считается родство' : p.role), h('span', null, h('span', { cls: 'yr' }, p.id === A.root ? '' : years(p)), ' ', h('span', { cls: 'tag ' + p.status }, short[p.status]))),
+    body(p, true), kin.children.length ? kin : '',
+    btn(c.name + ': вся семья и вопросы', 'btn tofam', () => { back = null; afterClose = () => pickRod(c.id, true); closeSheet(); }));
+  sheet.hidden = false; sheet.scrollTop = 0; document.body.classList.add('opened');
+  const r = g.getBoundingClientRect(), phone = matchMedia('(max-width:860px)').matches, bottom = phone ? innerHeight * .38 : innerHeight;
+  sheet.classList.toggle('left', (r.left + r.right) / 2 > innerWidth / 2);
+  if (r.top < 10 || r.bottom > bottom - 10) scrollBy(0, (r.top + r.bottom) / 2 - bottom / 2);
+  close.focus({ preventScroll: true });
+}
+addEventListener('popstate', () => A && route());
+addEventListener('keydown', e => { if (e.key === 'Escape' && shown && !view.open) closeSheet(); });
 
-/* ---------- подробности ---------- */
-const block = (title, ...kids) => h('section', null, h('h3', null, title), kids);
-const list = (title, a) => a?.length ? block(title, h('ul', { cls: 'dots' }, a.map(t => h('li', null, t)))) : null;
-function details(p) {
-  const rel = [];
-  const row = (one, many, arr) => {
-    if (arr.length) rel.push(h('dt', null, arr.length > 1 ? many : one), h('dd', null, arr.map(([q, note]) =>
-      h('div', null, h('button', { type: 'button', cls: 'plain', onclick: () => go(q.id) }, q.name), note, years(q) && h('span', { cls: 'soft' }, ', ' + years(q))))));
-  };
-  const plain = ids => people(ids).map(q => [q, '']);
-  row('Отец', '', plain([p.father])); row('Мать', '', plain([p.mother]));
-  row(p.sex === 'f' ? 'Муж' : p.sex === 'm' ? 'Жена' : 'Супруг', p.sex === 'f' ? 'Мужья' : p.sex === 'm' ? 'Жёны' : 'Супруги', plain(p.spouses || []));
-  const sib = siblings(p);
-  row(sib[0]?.[0].sex === 'f' ? 'Сестра' : 'Брат', sib.every(s => s[0].sex === 'f') ? 'Сёстры' : sib.every(s => s[0].sex === 'm') ? 'Братья' : 'Братья и сёстры', sib);
-  const kids = plain(p.children || []);
-  row(kids[0]?.[0].sex === 'f' ? 'Дочь' : kids[0]?.[0].sex === 'm' ? 'Сын' : 'Ребёнок', 'Дети', kids);
-
-  const facts = [];
-  const fact = (t, v) => v && facts.push(h('dt', null, t), h('dd', null, v));
-  const fem = p.sex === 'f' ? 'Родилась' : p.sex === 'm' ? 'Родился' : 'Рождение';
-  fact(fem, p.born); fact(p.sex === 'f' ? 'Умерла' : p.sex === 'm' ? 'Умер' : 'Смерть', p.died);
-  fact('Места', (p.places || []).join(', ')); fact('В записях также', (p.aka || []).join(', '));
-
-  const links = (p.links || []).map(l => [l.t, webLink(l.u)]).filter(l => l[1]);
-  const title = h('h2', { id: 'p-name', tabindex: '-1' }, p.name);
-  const own = (p.media || []).findIndex(m => m.file === p.portrait);
-  panel.replaceChildren(
-    h('div', { cls: 'phead' }, p.direct && h('button', { type: 'button', cls: 'btn', onclick: () => inTree(p.id) }, 'Показать в древе'),
-      h('button', { type: 'button', cls: 'btn', onclick: leave }, 'Закрыть', h('span', { 'aria-hidden': 'true' }, '×'))),
-    h('div', { cls: 'pbody' },
-      h('div', { cls: 'who' }, (p.portrait || p.status !== 'unknown') && p.id !== A.root ? (own >= 0 ? portrait(p, 'button', { type: 'button', 'aria-label': 'Открыть портрет', onclick: () => openShot(own) }) : portrait(p)) : p.portrait ? portrait(p) : null,
-        h('div', null, title, p.maiden && h('p', null, p.sex === 'm' ? 'При рождении ' : 'В девичестве ', p.maiden), p.role && p.id !== A.root && h('p', null, p.role),
-          p.id !== A.root && h('p', null, status(p.status)), p.id !== A.root && h('p', { cls: 'soft' }, p.direct ? 'Прямой предок' : 'Не прямая линия'))),
-      facts.length > 0 && h('dl', { cls: 'facts' }, facts),
-      p.story?.length ? block('История', p.story.map(t => h('p', null, t))) : p.short && block('История', h('p', null, p.short)),
-      rel.length > 0 && block('Родные', h('dl', { cls: 'rel' }, rel)),
-      p.known?.length > 0 && block('Что знаем', h('ul', { cls: 'known' }, p.known.map(k => h('li', null, h('p', null, k.t), h('div', { cls: 'src' }, status(k.s), k.src))))),
-      p.media?.length > 0 && block('Снимки и документы', h('div', { cls: 'shots' }, p.media.map((m, i) => thumb(m, i)))),
-      list('Что ещё можем найти', p.can_find), list('Что скорее всего не найдём', p.unlikely),
-      links.length > 0 && block('Источники', h('ul', { cls: 'links' }, links.map(([t, u]) => h('li', null, h('a', { href: u, target: '_blank', rel: 'noreferrer noopener' }, t)))))));
-  if (!panel.open) panel.showModal();
-  panel.scrollTop = 0;
-  title.focus({ preventScroll: true });
-}
-const guess = m => m.conf === 'hypothesis' && h('span', { cls: 'guess' }, 'Предположение ');
-function thumb(m, i) {
-  const note = h('span', null, 'Загружаем…');
-  const b = h('button', { type: 'button', cls: 'shot', 'aria-label': 'Открыть крупно: ' + m.cap, onclick: () => openShot(i) }, note);
-  const x = img(m.file, '');
-  x.ready.then(() => note.remove(), () => { note.textContent = 'Не загрузилось. Нажмите, чтобы повторить.'; });
-  b.append(x.e);
-  return h('figure', null, b, h('figcaption', null, guess(m), m.cap));
-}
-function inTree(id) {
-  const show = () => {
-    const v = nodes.get(id);
-    if (!v) return;
-    if (tree.s < .6) { tree.s = .85; tree.apply(); }
-    if (narrow) v.b.scrollIntoView({ block: 'center' });
-    else { $('tree').scrollIntoView(); tree.look(v.n.x + NW / 2, v.n.y + NH / 2); }
-    v.b.focus({ preventScroll: true });
-    v.b.classList.add('flash'); setTimeout(() => v.b.classList.remove('flash'), 1800);
-  };
-  addEventListener('popstate', () => setTimeout(show), { once: true });
-  leave();
-}
-
-/* ---------- крупный просмотр ---------- */
-function openShot(i) { history.pushState({ d: depth() + 1, photo: i }, '', location.hash); render(); }
-function hideShot() { if (shot == null) return; shot = null; viewer.close(); viewer.replaceChildren(); }
+/* ---------- просмотр снимка ---------- */
+let zoomBy = () => {};
+function openShot(id, i) { history.pushState({ ...history.state, d: depth() + 1, v: [id, i] }, '', location.hash || bare()); route(); }
+function hideShot() { if (shot == null) return; shot = null; if (view.open) view.close(); view.replaceChildren(); }
 function showShot(p, i) {
-  const m = p.media[i], info = A.media[m.file], many = p.media.length > 1;
-  shot = i;
-  const st = h('div', { cls: 'stage' }), content = h('div', { cls: 'canvas' });
-  let z;
-  const turn = d => { const n = i + d; if (p.media[n]) { history.replaceState({ ...history.state, photo: n }, '', location.hash); render(); } };
-  const btn = (t, label, act, off, c = '') => h('button', { type: 'button', cls: (t.length === 1 ? 'btn sq ' : 'btn ') + c, 'aria-label': label, disabled: off, onclick: act }, t);
-  const close = btn('Закрыть', 'Закрыть просмотр', () => history.back());
-  viewer.replaceChildren(
-    h('div', { cls: 'vbar' }, btn('−', 'Уменьшить', () => z?.to(z.s / 1.4)), btn('+', 'Увеличить', () => z?.to(z.s * 1.4)), btn('Целиком', 'Показать целиком', () => z?.fit(), false, 'full'),
-      many && [btn('‹', 'Предыдущий снимок', () => turn(-1), !i), btn('›', 'Следующий снимок', () => turn(1), i === p.media.length - 1)], h('span', { cls: 'gap' }), close),
-    st, h('p', { cls: 'cap' }, guess(m), m.cap));
-  viewer.onkeydown = e => {
-    if (e.key === 'ArrowLeft') turn(-1); else if (e.key === 'ArrowRight') turn(1);
-    else if (e.key === '+' || e.key === '=') z?.to(z.s * 1.4); else if (e.key === '-') z?.to(z.s / 1.4); else return;
-    e.preventDefault();
-  };
-  if (!viewer.open) viewer.showModal();
-  close.focus();
-  const load = () => {
-    st.replaceChildren(h('p', { cls: 'wait' }, 'Загружаем…'));
-    const x = img(m.file, m.cap);
-    x.ready.then(() => {
-      st.replaceChildren(); content.replaceChildren(x.e);
-      z = zoomer(st, content, 1, 5, true); z.W = info.w; z.H = info.h; z.fit();
-      st.addEventListener('dblclick', e => z.s > z.fitScale() * 1.3 ? z.fit() : z.to(z.fitScale() * 2.5, e.clientX, e.clientY));
-    }).catch(() => st.replaceChildren(h('p', { cls: 'wait' }, 'Не удалось загрузить снимок. ', h('button', { type: 'button', cls: 'btn', onclick: load }, 'Повторить'))));
-  };
-  load();
+  const m = p.media[i], many = p.media.length > 1, box = h('div', { cls: 'v-img', tabindex: '0' }, h('p', null, 'Загружаю снимок…'));
+  const turn = d => { history.replaceState({ ...history.state, v: [p.id, (i + d + p.media.length) % p.media.length] }, '', location.hash || bare()); route(); };
+  shot = m.file;
+  view.replaceChildren(h('div', { cls: 'v-bar' }, h('b', null, title(p) + (many ? ` (${i + 1} из ${p.media.length})` : '')), many && [btn('Назад', 'btn', () => turn(-1)), btn('Дальше', 'btn', () => turn(1))],
+    h('button', { type: 'button', cls: 'btn', 'aria-label': 'Уменьшить', onclick: () => zoomBy(1 / 1.5) }, '−'), h('button', { type: 'button', cls: 'btn', 'aria-label': 'Увеличить', onclick: () => zoomBy(1.5) }, '+'),
+    btn('Закрыть', 'btn', () => history.back())), box, h('div', { cls: 'v-cap' }, m.conf === 'hypothesis' && h('em', null, 'Предположение. '), m.cap));
+  if (!view.open) view.showModal();
+  zoomBy = () => {};
+  const { e, ready } = img(m.file, m.cap), size = A.media[m.file];
+  ready.then(() => {
+    if (shot !== m.file) return;
+    box.replaceChildren(e); e.removeAttribute('width'); e.removeAttribute('height');
+    let w = Math.min(box.clientWidth, size.w, m.kind === 'photo' ? box.clientHeight * size.w / size.h : 1e9);
+    e.style.width = w + 'px';
+    zoomBy = k => {
+      const n = Math.max(200, Math.min(size.w * 2.5, w * k)), cx = (box.scrollLeft + box.clientWidth / 2) / w, cy = (box.scrollTop + box.clientHeight / 2) / w;
+      w = n; e.style.width = n + 'px'; box.scrollLeft = cx * n - box.clientWidth / 2; box.scrollTop = cy * n - box.clientHeight / 2;
+    };
+  }, () => { if (shot === m.file) box.replaceChildren(h('p', null, 'Снимок не загрузился. Проверьте интернет и откройте его ещё раз.')); });
+  let d = null;
+  box.addEventListener('pointerdown', v => { if (v.pointerType === 'mouse' && !v.button) { d = [v.clientX, v.clientY, box.scrollLeft, box.scrollTop]; box.setPointerCapture(v.pointerId); } });
+  box.addEventListener('pointermove', v => { if (d) { box.scrollLeft = d[2] + d[0] - v.clientX; box.scrollTop = d[3] + d[1] - v.clientY; } });
+  for (const t of ['pointerup', 'pointercancel']) box.addEventListener(t, () => { d = null; });
 }
+view.addEventListener('cancel', e => { e.preventDefault(); history.back(); });
 
 /* ---------- вход ---------- */
 const say = t => { $('msg').textContent = t; };
 const NET = 'Не удалось загрузить архив. Проверьте интернет и попробуйте ещё раз.';
-function enter() { $('pw').value = ''; page(); render(); }
+function enter() { $('pw').value = ''; page(); route(); }
 $('login').addEventListener('submit', async e => {
   e.preventDefault();
   const pw = $('pw').value, b = $('enter');
